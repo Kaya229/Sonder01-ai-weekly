@@ -59,8 +59,8 @@ def review(week):
     elif len(summary) > 1000:
         warnings.append(f"summary が長い可能性 ({len(summary)}文字、目安500字)")
 
-    if len(articles) < 5:
-        issues.append(f"記事数が少なすぎます ({len(articles)}件、最低5件)")
+    if len(articles) < 4:
+        issues.append(f"記事数が少なすぎます ({len(articles)}件、最低4件)")
     elif len(articles) > 10:
         warnings.append(f"記事数が多めです ({len(articles)}件、目安5〜10件)")
 

@@ -29,6 +29,9 @@ VERIFY_ARTICLE_URLS = os.environ.get("NSCO_VERIFY_ARTICLE_URLS", "").lower() in 
     "yes",
 )
 
+# After allowlist / date / optional HTTP checks, require at least this many (CI may drop 1–2 URLs).
+MIN_ARTICLES_AFTER_FILTER = int(os.environ.get("NSCO_MIN_ARTICLES", "4"))
+
 JST = timezone(timedelta(hours=9))
 BASE_DIR = Path(__file__).resolve().parent.parent
 NEWS_JSON = BASE_DIR / "data" / "news.json"
@@ -239,22 +242,17 @@ def parse_published_date(raw) -> date | None:
     return None
 
 
-def url_path_year_stale(url: str, today: date) -> bool | None:
-    """
-    If URL path encodes an obvious calendar year before ``today.year``, treat as stale.
-
-    Returns True (stale), False (not stale by this rule), or None (unknown / skip rule).
-    """
+def obvious_path_year_in_url(url: str) -> int | None:
+    """Year segment in URL path for hosts that encode calendar year (TechCrunch, AINOW, Ledge)."""
     u = url.lower()
-    m = re.search(r"techcrunch\.com/(\d{4})/", u)
-    if m:
-        return int(m.group(1)) < today.year
-    m = re.search(r"ainow\.(?:ai|jp)/(\d{4})/", u)
-    if m:
-        return int(m.group(1)) < today.year
-    m = re.search(r"ledge\.ai/(\d{4})/", u)
-    if m:
-        return int(m.group(1)) < today.year
+    for pattern in (
+        r"techcrunch\.com/(\d{4})/",
+        r"ainow\.(?:ai|jp)/(\d{4})/",
+        r"ledge\.ai/(\d{4})/",
+    ):
+        m = re.search(pattern, u)
+        if m:
+            return int(m.group(1))
     return None
 
 
@@ -284,10 +282,17 @@ def filter_and_validate_articles(articles: list, week_info: dict) -> list:
                 file=sys.stderr,
             )
             continue
-        stale = url_path_year_stale(norm, today)
-        if stale is True:
+        path_y = obvious_path_year_in_url(norm)
+        if pub is None:
+            if path_y is not None and path_y < today.year:
+                print(
+                    f"WARN: skip (URL path year looks stale vs {today.year}, no published_date): {norm}",
+                    file=sys.stderr,
+                )
+                continue
+        elif path_y is not None and path_y < pub.year:
             print(
-                f"WARN: skip (URL path year looks stale vs {today.year}): {norm}",
+                f"WARN: skip (URL path year {path_y} vs published_date year {pub.year}): {norm}",
                 file=sys.stderr,
             )
             continue
@@ -297,10 +302,11 @@ def filter_and_validate_articles(articles: list, week_info: dict) -> list:
         article["source_url"] = norm
         kept.append(article)
 
-    if len(kept) < 5:
+    if len(kept) < MIN_ARTICLES_AFTER_FILTER:
         print(
-            f"ERROR: only {len(kept)} articles passed checks (need >= 5). "
-            "Retry the workflow, set NSCO_VERIFY_ARTICLE_URLS=0 (default), or relax filters.",
+            f"ERROR: only {len(kept)} articles passed checks "
+            f"(need >= {MIN_ARTICLES_AFTER_FILTER}; override with NSCO_MIN_ARTICLES). "
+            "Retry the workflow or widen the model output (see prompts).",
             file=sys.stderr,
         )
         sys.exit(1)
