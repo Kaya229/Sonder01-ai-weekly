@@ -8,6 +8,8 @@ import json
 import sys
 from pathlib import Path
 
+from news_sources import ALLOWED_SOURCE_HOST_SUFFIXES, is_allowed_source_url
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 NEWS_JSON = BASE_DIR / "data" / "news.json"
 
@@ -75,10 +77,16 @@ def review(week):
 
         if not article.get("title"):
             issues.append(f"記事[{i}] title が空")
-        if not article.get("source_url"):
+        url = article.get("source_url", "")
+        if not url:
             issues.append(f"記事[{i}] source_url が空")
-        elif not article["source_url"].startswith("http"):
-            warnings.append(f"記事[{i}] source_url が http で始まらない: {article['source_url']}")
+        elif not url.startswith("http"):
+            warnings.append(f"記事[{i}] source_url が http で始まらない: {url}")
+        elif not is_allowed_source_url(url):
+            issues.append(
+                f"記事[{i}] source_url が許可ドメイン外です: {url} "
+                f"（許可: {', '.join(sorted(set(ALLOWED_SOURCE_HOST_SUFFIXES)))}）",
+            )
 
     featured_article = next((a for a in articles if a.get("featured")), None)
 
