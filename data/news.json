@@ -1,0 +1,97 @@
+{
+  "weeks": [
+    {
+      "id": "2025-W14",
+      "published_at": "2025-04-07T08:00:00+09:00",
+      "label": "2025年4月第1週（4/1〜4/6）",
+      "hero_title": "GPT-5登場・Gemini 2.5 Pro公開・EU AI法施行準備が本格化",
+      "summary": "今週のAI業界は複数の大型リリースと規制動向が重なった重要な週となりました。OpenAIがGPT-5を正式発表し、マルチモーダル性能とコーディング能力が前世代比で大幅に向上。企業向けAPIは即日提供が開始され、早期導入を検討していた企業にとっては待望のアップデートです。同時にGoogleがGemini 2.5 Proを一般公開し、SWE-benchでのコーディング性能で最高スコアを記録しました。規制面では、EU AI法の高リスクAI届出義務に関する詳細ガイダンスが公表され、人事・与信・医療系AIを利用する企業は2025年8月までの対応が必要です。NSCo視点では、今週のリリース競争は「モデル選定の見直し」タイミングを示しています。クライアントへのAI提案においてGPT-5とGemini 2.5の使い分け基準を早急に整理することを推奨します。",
+      "articles": [
+        {
+          "id": "2025-W14-001",
+          "category": "モデルリリース",
+          "title": "OpenAI、GPT-5を正式発表 — 推論・コーディング性能が前世代比40%向上",
+          "excerpt": "GPT-5はマルチモーダル対応を強化し、長文コンテキスト処理でも大幅改善。Enterprise向けAPIは即時提供開始。NSCoのAI導入提案に直接活用できる情報を含む。",
+          "reason": "クライアントへのモデル推薦基準の見直しが必要",
+          "source_name": "OpenAI Blog",
+          "source_url": "https://openai.com/blog",
+          "published_date": "2025.04.01",
+          "featured": true,
+          "image_url": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=450&fit=crop"
+        },
+        {
+          "id": "2025-W14-002",
+          "category": "モデルリリース",
+          "title": "Gemini 2.5 Pro一般公開 — コーディングベンチマークでSoTA達成",
+          "excerpt": "Google DeepMindが最新モデルをAPI経由で公開。SWE-benchでの性能が際立ち、エンタープライズ向けコード生成で注目が集まっている。",
+          "reason": "GPT-5との比較評価がAI提案に直結",
+          "source_name": "Google Blog",
+          "source_url": "https://blog.google",
+          "published_date": "2025.03.31",
+          "featured": false,
+          "image_url": "https://images.unsplash.com/photo-1655720828018-edd2daec9349?w=800&h=450&fit=crop"
+        },
+        {
+          "id": "2025-W14-003",
+          "category": "規制・ガバナンス",
+          "title": "EU AI法：高リスクAI届出義務の詳細ガイダンスを公表",
+          "excerpt": "欧州AI委員会が2025年8月施行分の届出フォーマットと判定基準を更新。人事・与信・医療系AI利用企業は対応が急務。",
+          "reason": "日系グローバル企業クライアントに即共有すべき内容",
+          "source_name": "EU Commission",
+          "source_url": "https://digital-strategy.ec.europa.eu",
+          "published_date": "2025.03.29",
+          "featured": false,
+          "image_url": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&h=450&fit=crop"
+        },
+        {
+          "id": "2025-W14-004",
+          "category": "ツール・製品",
+          "title": "Anthropic、Claude Codeをエンタープライズ向けに正式GA",
+          "excerpt": "Claude Codeが一般提供開始。コードベースとの統合機能が強化され、大企業の開発効率改善ユースケースへの展開が加速。",
+          "reason": "開発部門を持つクライアントへの提案材料として有用",
+          "source_name": "Anthropic",
+          "source_url": "https://www.anthropic.com",
+          "published_date": "2025.04.02",
+          "featured": false,
+          "image_url": "https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=800&h=450&fit=crop"
+        },
+        {
+          "id": "2025-W14-005",
+          "category": "日本市場",
+          "title": "経済産業省、生成AI活用ガイドライン第3版を公開",
+          "excerpt": "企業内AI利用のリスク管理・情報漏洩防止・著作権対応に関して実務レベルの指針を追記。国内企業のAI推進部門は必読。",
+          "reason": "日本クライアントのAIガバナンス整備支援に直接活用",
+          "source_name": "経済産業省",
+          "source_url": "https://www.meti.go.jp",
+          "published_date": "2025.04.01",
+          "featured": false,
+          "image_url": "https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?w=800&h=450&fit=crop"
+        },
+        {
+          "id": "2025-W14-006",
+          "category": "企業・投資",
+          "title": "Microsoft、AI部門に年間800億ドル投資計画を発表",
+          "excerpt": "Azureインフラ拡充とCopilot製品群の強化に重点投資。エンタープライズAI市場の覇権争いが激化している。",
+          "reason": "Azure利用クライアントへのAI戦略提案に影響",
+          "source_name": "Bloomberg",
+          "source_url": "https://www.bloomberg.com",
+          "published_date": "2025.04.03",
+          "featured": false,
+          "image_url": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=450&fit=crop"
+        },
+        {
+          "id": "2025-W14-007",
+          "category": "研究・技術",
+          "title": "Meta、Llama 4を公開 — オープンソースLLMの新基準",
+          "excerpt": "Llama 4はMoEアーキテクチャを採用し、効率性と性能を両立。オンプレミスAI導入を検討する企業にとって有力な選択肢に。",
+          "reason": "セキュリティ要件の厳しいクライアントへの提案に有用",
+          "source_name": "Meta AI",
+          "source_url": "https://ai.meta.com",
+          "published_date": "2025.04.04",
+          "featured": false,
+          "image_url": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&h=450&fit=crop"
+        }
+      ]
+    }
+  ]
+}

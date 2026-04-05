@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NSCo AI Weekly — NSCo向けAI業界週次ダイジェスト">
+  <title>NSCo AI Weekly</title>
+  <script>try{if(localStorage.getItem('nsco-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header" id="site-header">
+    <div class="container">
+      <a href="/" class="logo">NSCo <span class="logo-accent">AI Weekly</span></a>
+      <nav class="nav">
+        <a href="#digest">今週号</a>
+        <a href="#archive">アーカイブ</a>
+        <a href="https://www.nationalsoftware.co.jp" target="_blank">NSCo.jp</a>
+        <div class="theme-toggle">
+          <button class="theme-toggle-option active" id="theme-light" aria-label="ライトモード">Light</button>
+          <button class="theme-toggle-option" id="theme-dark" aria-label="ダークモード">Dark</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="digest">
+    <div class="container">
+      <div class="hero-meta">
+        <span class="week-tag">2025年4月第1週（4/1〜4/6）</span>
+        <span class="update-badge">毎週月曜更新</span>
+      </div>
+      <h1 class="hero-title">GPT-5登場・Gemini 2.5 Pro公開・EU AI法施行準備が本格化</h1>
+      <p class="hero-summary">今週のAI業界は複数の大型リリースと規制動向が重なった重要な週となりました。OpenAIがGPT-5を正式発表し、マルチモーダル性能とコーディング能力が前世代比で大幅に向上。企業向けAPIは即日提供が開始され、早期導入を検討していた企業にとっては待望のアップデートです。同時にGoogleがGemini 2.5 Proを一般公開し、SWE-benchでのコーディング性能で最高スコアを記録しました。規制面では、EU AI法の高リスクAI届出義務に関する詳細ガイダンスが公表され、人事・与信・医療系AIを利用する企業は2025年8月までの対応が必要です。NSCo視点では、今週のリリース競争は「モデル選定の見直し」タイミングを示しています。クライアントへのAI提案においてGPT-5とGemini 2.5の使い分け基準を早急に整理することを推奨します。</p>
+    </div>
+  </section>
+
+  <section class="articles-section">
+    <div class="container">
+      <div class="articles-header">
+        <h2 class="section-heading">今週のおすすめ記事</h2>
+        <div class="view-controls">
+          <button class="view-btn active" id="grid-btn" aria-label="グリッド表示">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+              <rect x="0" y="0" width="7" height="7"/><rect x="9" y="0" width="7" height="7"/>
+              <rect x="0" y="9" width="7" height="7"/><rect x="9" y="9" width="7" height="7"/>
+            </svg>
+          </button>
+          <button class="view-btn" id="list-btn" aria-label="リスト表示">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+              <rect x="0" y="1" width="16" height="2"/><rect x="0" y="7" width="16" height="2"/>
+              <rect x="0" y="13" width="16" height="2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">ALL</button>
+        <button class="filter-btn" data-filter="モデルリリース">モデルリリース</button>
+        <button class="filter-btn" data-filter="規制・ガバナンス">規制・ガバナンス</button>
+        <button class="filter-btn" data-filter="日本市場">日本市場</button>
+        <button class="filter-btn" data-filter="ツール・製品">ツール・製品</button>
+        <button class="filter-btn" data-filter="研究・技術">研究・技術</button>
+        <button class="filter-btn" data-filter="企業・投資">企業・投資</button>
+      </div>
+
+      <div class="articles-grid" id="articles-grid">
+   <a class="article-card featured"
+      data-category="モデルリリース"
+      href="https://openai.com/blog"
+      target="_blank"
+      rel="noopener">
+     <div class="card-image-wrap" data-cat="モデルリリース">
+       <img class="card-image" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&amp;h=450&amp;fit=crop" alt="OpenAI、GPT-5を正式発表 — 推論・コーディング性能が前世代比40%向上" loading="lazy">
+       <div class="card-image-overlay"></div>
+       <span class="card-image-category">モデルリリース</span>
+     </div>
+     <div class="card-body">
+       <div class="card-meta">
+         <span class="card-category">モデルリリース</span>
+         <span class="card-date">2025.04.01</span>
+       </div>
+       <h3 class="card-title">OpenAI、GPT-5を正式発表 — 推論・コーディング性能が前世代比40%向上</h3>
+       <p class="card-excerpt">GPT-5はマルチモーダル対応を強化し、長文コンテキスト処理でも大幅改善。Enterprise向けAPIは即時提供開始。NSCoのAI導入提案に直接活用できる情報を含む。</p>
+       <p class="card-reason">クライアントへのモデル推薦基準の見直しが必要</p>
+       <div class="card-footer">
+         <span class="card-source">OpenAI Blog</span>
+         <span class="card-link">記事を読む →</span>
+       </div>
+     </div>
+   </a>
+   <a class="article-card"
+      data-category="モデルリリース"
+      href="https://blog.google"
+      target="_blank"
+      rel="noopener">
+     <div class="card-image-wrap" data-cat="モデルリリース">
+       <img class="card-image" src="https://images.unsplash.com/photo-1655720828018-edd2daec9349?w=800&amp;h=450&amp;fit=crop" alt="Gemini 2.5 Pro一般公開 — コーディングベンチマークでSoTA達成" loading="lazy">
+       <div class="card-image-overlay"></div>
+       <span class="card-image-category">モデルリリース</span>
+     </div>
+     <div class="card-body">
+       <div class="card-meta">
+         <span class="card-category">モデルリリース</span>
+         <span class="card-date">2025.03.31</span>
+       </div>
+       <h3 class="card-title">Gemini 2.5 Pro一般公開 — コーディングベンチマークでSoTA達成</h3>
+       <p class="card-excerpt">Google DeepMindが最新モデルをAPI経由で公開。SWE-benchでの性能が際立ち、エンタープライズ向けコード生成で注目が集まっている。</p>
+       <p class="card-reason">GPT-5との比較評価がAI提案に直結</p>
+       <div class="card-footer">
+         <span class="card-source">Google Blog</span>
+         <span class="card-link">記事を読む →</span>
+       </div>
+     </div>
+   </a>
+   <a class="article-card"
+      data-category="規制・ガバナンス"
+      href="https://digital-strategy.ec.europa.eu"
+      target="_blank"
+      rel="noopener">
+     <div class="card-image-wrap" data-cat="規制・ガバナンス">
+       <img class="card-image" src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&amp;h=450&amp;fit=crop" alt="EU AI法：高リスクAI届出義務の詳細ガイダンスを公表" loading="lazy">
+       <div class="card-image-overlay"></div>
+       <span class="card-image-category">規制・ガバナンス</span>
+     </div>
+     <div class="card-body">
+       <div class="card-meta">
+         <span class="card-category">規制・ガバナンス</span>
+         <span class="card-date">2025.03.29</span>
+       </div>
+       <h3 class="card-title">EU AI法：高リスクAI届出義務の詳細ガイダンスを公表</h3>
+       <p class="card-excerpt">欧州AI委員会が2025年8月施行分の届出フォーマットと判定基準を更新。人事・与信・医療系AI利用企業は対応が急務。</p>
+       <p class="card-reason">日系グローバル企業クライアントに即共有すべき内容</p>
+       <div class="card-footer">
+         <span class="card-source">EU Commission</span>
+         <span class="card-link">記事を読む →</span>
+       </div>
+     </div>
+   </a>
+   <a class="article-card"
+      data-category="ツール・製品"
+      href="https://www.anthropic.com"
+      target="_blank"
+      rel="noopener">
+     <div class="card-image-wrap" data-cat="ツール・製品">
+       <img class="card-image" src="https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=800&amp;h=450&amp;fit=crop" alt="Anthropic、Claude Codeをエンタープライズ向けに正式GA" loading="lazy">
+       <div class="card-image-overlay"></div>
+       <span class="card-image-category">ツール・製品</span>
+     </div>
+     <div class="card-body">
+       <div class="card-meta">
+         <span class="card-category">ツール・製品</span>
+         <span class="card-date">2025.04.02</span>
+       </div>
+       <h3 class="card-title">Anthropic、Claude Codeをエンタープライズ向けに正式GA</h3>
+       <p class="card-excerpt">Claude Codeが一般提供開始。コードベースとの統合機能が強化され、大企業の開発効率改善ユースケースへの展開が加速。</p>
+       <p class="card-reason">開発部門を持つクライアントへの提案材料として有用</p>
+       <div class="card-footer">
+         <span class="card-source">Anthropic</span>
+         <span class="card-link">記事を読む →</span>
+       </div>
+     </div>
+   </a>
+   <a class="article-card"
+      data-category="日本市場"
+      href="https://www.meti.go.jp"
+      target="_blank"
+      rel="noopener">
+     <div class="card-image-wrap" data-cat="日本市場">
+       <img class="card-image" src="https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?w=800&amp;h=450&amp;fit=crop" alt="経済産業省、生成AI活用ガイドライン第3版を公開" loading="lazy">
+       <div class="card-image-overlay"></div>
+       <span class="card-image-category">日本市場</span>
+     </div>
+     <div class="card-body">
+       <div class="card-meta">
+         <span class="card-category">日本市場</span>
+         <span class="card-date">2025.04.01</span>
+       </div>
+       <h3 class="card-title">経済産業省、生成AI活用ガイドライン第3版を公開</h3>
+       <p class="card-excerpt">企業内AI利用のリスク管理・情報漏洩防止・著作権対応に関して実務レベルの指針を追記。国内企業のAI推進部門は必読。</p>
+       <p class="card-reason">日本クライアントのAIガバナンス整備支援に直接活用</p>
+       <div class="card-footer">
+         <span class="card-source">経済産業省</span>
+         <span class="card-link">記事を読む →</span>
+       </div>
+     </div>
+   </a>
+   <a class="article-card"
+      data-category="企業・投資"
+      href="https://www.bloomberg.com"
+      target="_blank"
+      rel="noopener">
+     <div class="card-image-wrap" data-cat="企業・投資">
+       <img class="card-image" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&amp;h=450&amp;fit=crop" alt="Microsoft、AI部門に年間800億ドル投資計画を発表" loading="lazy">
+       <div class="card-image-overlay"></div>
+       <span class="card-image-category">企業・投資</span>
+     </div>
+     <div class="card-body">
+       <div class="card-meta">
+         <span class="card-category">企業・投資</span>
+         <span class="card-date">2025.04.03</span>
+       </div>
+       <h3 class="card-title">Microsoft、AI部門に年間800億ドル投資計画を発表</h3>
+       <p class="card-excerpt">Azureインフラ拡充とCopilot製品群の強化に重点投資。エンタープライズAI市場の覇権争いが激化している。</p>
+       <p class="card-reason">Azure利用クライアントへのAI戦略提案に影響</p>
+       <div class="card-footer">
+         <span class="card-source">Bloomberg</span>
+         <span class="card-link">記事を読む →</span>
+       </div>
+     </div>
+   </a>
+   <a class="article-card"
+      data-category="研究・技術"
+      href="https://ai.meta.com"
+      target="_blank"
+      rel="noopener">
+     <div class="card-image-wrap" data-cat="研究・技術">
+       <img class="card-image" src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&amp;h=450&amp;fit=crop" alt="Meta、Llama 4を公開 — オープンソースLLMの新基準" loading="lazy">
+       <div class="card-image-overlay"></div>
+       <span class="card-image-category">研究・技術</span>
+     </div>
+     <div class="card-body">
+       <div class="card-meta">
+         <span class="card-category">研究・技術</span>
+         <span class="card-date">2025.04.04</span>
+       </div>
+       <h3 class="card-title">Meta、Llama 4を公開 — オープンソースLLMの新基準</h3>
+       <p class="card-excerpt">Llama 4はMoEアーキテクチャを採用し、効率性と性能を両立。オンプレミスAI導入を検討する企業にとって有力な選択肢に。</p>
+       <p class="card-reason">セキュリティ要件の厳しいクライアントへの提案に有用</p>
+       <div class="card-footer">
+         <span class="card-source">Meta AI</span>
+         <span class="card-link">記事を読む →</span>
+       </div>
+     </div>
+   </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="archive-section" id="archive">
+    <div class="container">
+      <h2 class="section-heading">週別アーカイブ</h2>
+      <div class="archive-list" id="archive-list">
+        <p style="color: var(--color-text-muted); padding: 40px 0; text-align: center;">アーカイブはまだありません。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-left">
+        <span class="footer-logo">NSCo AI Weekly</span>
+        <span class="footer-copy">&copy; 2025 NSCo. 毎週月曜日更新。</span>
+      </div>
+      <div class="footer-right">
+        <span class="powered-badge">Powered by Claude API</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
