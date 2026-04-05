@@ -178,3 +178,4 @@ nsco-ai-weekly/
 - **カテゴリ変更:** `scripts/prompts.py` の `NEWS_SEARCH_PROMPT` 内カテゴリ定義を編集
 - **デザイン変更:** `style.css` のCSS変数（`:root`）を編集
 - **配信頻度変更:** `.github/workflows/weekly_update.yml` の cron 式を編集
+- **メール通知の手動検証:** `weekly-update`（または `weekly-news`）ラベル付きの PR を `main` にマージすると `Weekly Newsletter Notification` が実行されます
