@@ -7,25 +7,15 @@ Keeps generate.py as orchestration only; review.py imports MIN_WEEK_ARTICLES for
 from __future__ import annotations
 
 import json
-import os
 import re
 import sys
 from datetime import date, datetime
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
+from env_config import MIN_WEEK_ARTICLES, VERIFY_ARTICLE_URLS
 from link_utils import normalize_http_url, url_is_reachable
 from news_sources import is_allowed_source_url
-
-# GitHub-hosted runners are often blocked by news sites; default off in CI.
-VERIFY_ARTICLE_URLS = os.environ.get("NSCO_VERIFY_ARTICLE_URLS", "").lower() in (
-    "1",
-    "true",
-    "yes",
-)
-
-# After allowlist / date / optional HTTP checks (same default as quality review minimum).
-MIN_WEEK_ARTICLES = int(os.environ.get("NSCO_MIN_ARTICLES", "4"))
 
 _PATH_YEAR_PATTERNS = (
     r"techcrunch\.com/(\d{4})/",

@@ -7,7 +7,7 @@ Exit code 0 = pass, 1 = fail (blocking issues found).
 import json
 import sys
 
-from article_pipeline import MIN_WEEK_ARTICLES
+from env_config import MIN_WEEK_ARTICLES
 from news_io import load_latest_week
 from news_sources import ALLOWED_SOURCE_HOST_SUFFIXES, is_allowed_source_url
 
