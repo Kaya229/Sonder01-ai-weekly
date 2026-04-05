@@ -1,5 +1,5 @@
 """
-Shared URL normalization and lightweight reachability checks (generate, build, article_pipeline).
+Shared URL normalization and lightweight reachability checks (article_filter, build, og_image).
 """
 
 from __future__ import annotations
