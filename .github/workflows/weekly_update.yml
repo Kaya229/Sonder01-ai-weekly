@@ -2,8 +2,8 @@ name: Weekly AI News Update
 
 on:
   schedule:
-    # Every Monday at 08:00 JST = 23:00 UTC Sunday
-    - cron: '0 23 * * 0'
+    # Every Monday at 09:00 JST = 00:00 UTC Monday
+    - cron: '0 0 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -23,6 +23,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: 'pip'
 
       - name: Install dependencies
         run: pip install -r requirements.txt
@@ -37,10 +38,11 @@ jobs:
 
       - name: Get week ID
         id: week
-        run: echo "WEEK_ID=$(python -c "from datetime import date; d=date.today(); print(f'{d.year}-W{d.isocalendar()[1]:02d}')")" >> $GITHUB_OUTPUT
+        run: |
+          echo "WEEK_ID=$(python -c "from datetime import date; d=date.today(); print(f'{d.year}-W{d.isocalendar()[1]:02d}')")" >> "$GITHUB_OUTPUT"
 
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           commit-message: "content: weekly update ${{ steps.week.outputs.WEEK_ID }}"
@@ -51,7 +53,7 @@ jobs:
             ## 今週のAI Weekly 自動更新
 
             **週:** ${{ steps.week.outputs.WEEK_ID }}
-            **生成日時:** ${{ github.event.head_commit.timestamp }}
+            **実行:** [Run #${{ github.run_number }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
 
             ### レビュー手順
             1. `data/news.json` の内容を確認（要約・記事5〜10件・URLが正確か）
