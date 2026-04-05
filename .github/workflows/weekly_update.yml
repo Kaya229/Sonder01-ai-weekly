@@ -94,7 +94,9 @@ jobs:
             automated
 
       - name: Notify Discord
-        if: secrets.DISCORD_WEBHOOK_URL != ''
+        if: env.DISCORD_WEBHOOK_URL != ''
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
           PR_URL="${{ steps.create_pr.outputs.pull-request-url }}"
           WEEK_ID="${{ steps.week.outputs.WEEK_ID }}"
@@ -105,11 +107,11 @@ jobs:
             LINK_TEXT="変更なし（新しい記事が生成されなかった可能性）"
           fi
 
-          PAYLOAD=$(cat <<EOFPAYLOAD
+          PAYLOAD=$(cat <<'EOFPAYLOAD'
           {
             "embeds": [{
-              "title": "📰 NSCo AI Weekly — ${WEEK_ID}",
-              "description": "週次更新の PR が作成されました。\n\n${LINK_TEXT}\n\n${{ steps.review.outputs.REVIEW_REPORT }}",
+              "title": "📰 NSCo AI Weekly — WEEK_PLACEHOLDER",
+              "description": "週次更新の PR が作成されました。\n\nLINK_PLACEHOLDER",
               "color": 4437377,
               "footer": {"text": "GitHub Actions — Monday 09:00 JST"}
             }]
@@ -117,7 +119,9 @@ jobs:
           EOFPAYLOAD
           )
 
-          curl -s -o /dev/null -w "%{http_code}" \
+          PAYLOAD=$(echo "$PAYLOAD" | sed "s|WEEK_PLACEHOLDER|${WEEK_ID}|g; s|LINK_PLACEHOLDER|${LINK_TEXT}|g")
+
+          curl -sf -o /dev/null \
             -H "Content-Type: application/json" \
             -d "$PAYLOAD" \
-            "${{ secrets.DISCORD_WEBHOOK_URL }}"
+            "$DISCORD_WEBHOOK_URL"
