@@ -29,6 +29,8 @@ git config user.email "YOUR_VERIFIED_OR_NOREPLY_EMAIL"
 git config user.name "Your Name"
 ```
 
+リポジトリ直下の `vercel.json` は、ルートの静的ファイル（`index.html` 等）をそのまま配信するための設定です。`requirements.txt` があると Vercel が Python プロジェクトと誤判定しやすいため、ビルド・インストールをスキップする内容にしています。
+
 ## セットアップ手順
 
 ### 1. リポジトリの初期化
