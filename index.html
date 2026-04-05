@@ -15,14 +15,14 @@
 
   <header class="site-header" id="site-header">
     <div class="container">
-      <a href="/" class="logo">NSCo <span class="logo-accent">AI Weekly</span></a>
+      <a href="./" class="logo">NSCo <span class="logo-accent">AI Weekly</span></a>
       <nav class="nav">
         <a href="#digest">今週号</a>
         <a href="#archive">アーカイブ</a>
-        <a href="https://www.nationalsoftware.co.jp" target="_blank">NSCo.jp</a>
+        <a href="https://www.nationalsoftware.co.jp" target="_blank" rel="noopener noreferrer">NSCo.jp</a>
         <div class="theme-toggle">
-          <button class="theme-toggle-option active" id="theme-light" aria-label="ライトモード">Light</button>
-          <button class="theme-toggle-option" id="theme-dark" aria-label="ダークモード">Dark</button>
+          <button class="theme-toggle-option active" id="theme-light" aria-label="ライトモード" type="button">Light</button>
+          <button class="theme-toggle-option" id="theme-dark" aria-label="ダークモード" type="button">Dark</button>
         </div>
       </nav>
     </div>
@@ -44,13 +44,13 @@
       <div class="articles-header">
         <h2 class="section-heading">今週のおすすめ記事</h2>
         <div class="view-controls">
-          <button class="view-btn active" id="grid-btn" aria-label="グリッド表示">
+          <button class="view-btn active" id="grid-btn" aria-label="グリッド表示" type="button">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
               <rect x="0" y="0" width="7" height="7"/><rect x="9" y="0" width="7" height="7"/>
               <rect x="0" y="9" width="7" height="7"/><rect x="9" y="9" width="7" height="7"/>
             </svg>
           </button>
-          <button class="view-btn" id="list-btn" aria-label="リスト表示">
+          <button class="view-btn" id="list-btn" aria-label="リスト表示" type="button">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
               <rect x="0" y="1" width="16" height="2"/><rect x="0" y="7" width="16" height="2"/>
               <rect x="0" y="13" width="16" height="2"/>
@@ -60,13 +60,13 @@
       </div>
 
       <div class="filter-bar">
-        <button class="filter-btn active" data-filter="all">ALL</button>
-        <button class="filter-btn" data-filter="モデルリリース">モデルリリース</button>
-        <button class="filter-btn" data-filter="規制・ガバナンス">規制・ガバナンス</button>
-        <button class="filter-btn" data-filter="日本市場">日本市場</button>
-        <button class="filter-btn" data-filter="ツール・製品">ツール・製品</button>
-        <button class="filter-btn" data-filter="研究・技術">研究・技術</button>
-        <button class="filter-btn" data-filter="企業・投資">企業・投資</button>
+        <button class="filter-btn active" data-filter="all" type="button">ALL</button>
+        <button class="filter-btn" data-filter="モデルリリース" type="button">モデルリリース</button>
+        <button class="filter-btn" data-filter="規制・ガバナンス" type="button">規制・ガバナンス</button>
+        <button class="filter-btn" data-filter="日本市場" type="button">日本市場</button>
+        <button class="filter-btn" data-filter="ツール・製品" type="button">ツール・製品</button>
+        <button class="filter-btn" data-filter="研究・技術" type="button">研究・技術</button>
+        <button class="filter-btn" data-filter="企業・投資" type="button">企業・投資</button>
       </div>
 
       <div class="articles-grid" id="articles-grid">
@@ -74,7 +74,7 @@
       data-category="日本市場"
       href="https://www.itmedia.co.jp/news/articles/2404/01/news104.html"
       target="_blank"
-      rel="noopener">
+      rel="noopener noreferrer">
      <div class="card-image-wrap no-image" data-cat="日本市場">
        <span class="card-image-icon">AI</span>
        <span class="card-image-category">日本市場</span>
@@ -97,7 +97,7 @@
       data-category="モデルリリース"
       href="https://www.itmedia.co.jp/news/articles/2403/29/news157.html"
       target="_blank"
-      rel="noopener">
+      rel="noopener noreferrer">
      <div class="card-image-wrap no-image" data-cat="モデルリリース">
        <span class="card-image-icon">AI</span>
        <span class="card-image-category">モデルリリース</span>
@@ -120,7 +120,7 @@
       data-category="研究・技術"
       href="https://huggingface.co/blog/jamba"
       target="_blank"
-      rel="noopener">
+      rel="noopener noreferrer">
      <div class="card-image-wrap no-image" data-cat="研究・技術">
        <span class="card-image-icon">AI</span>
        <span class="card-image-category">研究・技術</span>
@@ -143,7 +143,7 @@
       data-category="企業・投資"
       href="https://techcrunch.com/2024/03/27/databricks-dbrx-open-source-llm/"
       target="_blank"
-      rel="noopener">
+      rel="noopener noreferrer">
      <div class="card-image-wrap no-image" data-cat="企業・投資">
        <span class="card-image-icon">AI</span>
        <span class="card-image-category">企業・投資</span>
@@ -166,7 +166,7 @@
       data-category="ツール・製品"
       href="https://zenn.dev/tatsui/articles/499d19a279c298"
       target="_blank"
-      rel="noopener">
+      rel="noopener noreferrer">
      <div class="card-image-wrap no-image" data-cat="ツール・製品">
        <span class="card-image-icon">AI</span>
        <span class="card-image-category">ツール・製品</span>
@@ -189,7 +189,7 @@
       data-category="研究・技術"
       href="https://arxiv.org/abs/2404.02258"
       target="_blank"
-      rel="noopener">
+      rel="noopener noreferrer">
      <div class="card-image-wrap" data-cat="研究・技術">
        <img class="card-image" src="/static/browse/0.3.4/images/arxiv-logo-fb.png" alt="Google Research：動的に計算量を調整する「Mixture-of-Depths」を提唱" loading="lazy">
        <div class="card-image-overlay"></div>
@@ -227,49 +227,49 @@
       </div>
       <div class="archive-body">
         <div class="archive-body-inner">
-        <a class="archive-article-link" href="https://openai.com/blog" target="_blank" rel="noopener">
+        <a class="archive-article-link" href="https://openai.com/blog" target="_blank" rel="noopener noreferrer">
           <div class="archive-link-info">
             <span class="archive-link-cat">モデルリリース</span>
             <span class="archive-link-text">OpenAI、GPT-5を正式発表 — 推論・コーディング性能が前世代比40%向上</span>
           </div>
           <span class="archive-link-arrow">→</span>
         </a>
-        <a class="archive-article-link" href="https://blog.google" target="_blank" rel="noopener">
+        <a class="archive-article-link" href="https://blog.google" target="_blank" rel="noopener noreferrer">
           <div class="archive-link-info">
             <span class="archive-link-cat">モデルリリース</span>
             <span class="archive-link-text">Gemini 2.5 Pro一般公開 — コーディングベンチマークでSoTA達成</span>
           </div>
           <span class="archive-link-arrow">→</span>
         </a>
-        <a class="archive-article-link" href="https://digital-strategy.ec.europa.eu" target="_blank" rel="noopener">
+        <a class="archive-article-link" href="https://digital-strategy.ec.europa.eu" target="_blank" rel="noopener noreferrer">
           <div class="archive-link-info">
             <span class="archive-link-cat">規制・ガバナンス</span>
             <span class="archive-link-text">EU AI法：高リスクAI届出義務の詳細ガイダンスを公表</span>
           </div>
           <span class="archive-link-arrow">→</span>
         </a>
-        <a class="archive-article-link" href="https://www.anthropic.com" target="_blank" rel="noopener">
+        <a class="archive-article-link" href="https://www.anthropic.com" target="_blank" rel="noopener noreferrer">
           <div class="archive-link-info">
             <span class="archive-link-cat">ツール・製品</span>
             <span class="archive-link-text">Anthropic、Claude Codeをエンタープライズ向けに正式GA</span>
           </div>
           <span class="archive-link-arrow">→</span>
         </a>
-        <a class="archive-article-link" href="https://www.meti.go.jp" target="_blank" rel="noopener">
+        <a class="archive-article-link" href="https://www.meti.go.jp" target="_blank" rel="noopener noreferrer">
           <div class="archive-link-info">
             <span class="archive-link-cat">日本市場</span>
             <span class="archive-link-text">経済産業省、生成AI活用ガイドライン第3版を公開</span>
           </div>
           <span class="archive-link-arrow">→</span>
         </a>
-        <a class="archive-article-link" href="https://www.bloomberg.com" target="_blank" rel="noopener">
+        <a class="archive-article-link" href="https://www.bloomberg.com" target="_blank" rel="noopener noreferrer">
           <div class="archive-link-info">
             <span class="archive-link-cat">企業・投資</span>
             <span class="archive-link-text">Microsoft、AI部門に年間800億ドル投資計画を発表</span>
           </div>
           <span class="archive-link-arrow">→</span>
         </a>
-        <a class="archive-article-link" href="https://ai.meta.com" target="_blank" rel="noopener">
+        <a class="archive-article-link" href="https://ai.meta.com" target="_blank" rel="noopener noreferrer">
           <div class="archive-link-info">
             <span class="archive-link-cat">研究・技術</span>
             <span class="archive-link-text">Meta、Llama 4を公開 — オープンソースLLMの新基準</span>
