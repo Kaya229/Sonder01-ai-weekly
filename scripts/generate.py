@@ -79,20 +79,46 @@ def call_claude(prompt):
     return response
 
 
+def _normalize_model_text(text: str) -> str:
+    text = text.strip()
+    if text.startswith("```"):
+        lines = text.split("\n")
+        lines = lines[1:]
+        if lines and lines[-1].strip() == "```":
+            lines = lines[:-1]
+        text = "\n".join(lines).strip()
+    return text
+
+
+def _parse_week_json_from_text(text: str):
+    """Parse the week payload object; tolerate leading prose before the first ``{``."""
+    text = _normalize_model_text(text)
+    decoder = json.JSONDecoder()
+    start = text.find("{")
+    if start == -1:
+        return None
+    try:
+        obj, _end = decoder.raw_decode(text, start)
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(obj, dict):
+        return None
+    if "articles" not in obj and "hero_title" not in obj:
+        return None
+    return obj
+
+
 def extract_json_from_response(response):
     for block in response.content:
         if hasattr(block, "text") and block.text:
-            text = block.text.strip()
-            if text.startswith("```"):
-                lines = text.split("\n")
-                lines = lines[1:]
-                if lines and lines[-1].strip() == "```":
-                    lines = lines[:-1]
-                text = "\n".join(lines).strip()
+            text = _normalize_model_text(block.text)
             try:
                 return json.loads(text)
             except json.JSONDecodeError:
-                continue
+                pass
+            extracted = _parse_week_json_from_text(block.text)
+            if extracted is not None:
+                return extracted
 
     print("ERROR: Could not parse JSON from Claude response.", file=sys.stderr)
     print("Raw response content:", file=sys.stderr)
@@ -187,6 +213,8 @@ def main():
         week_obj["articles"].append(article)
 
     data = load_news_json()
+    wid = week_info["week_id"]
+    data["weeks"] = [w for w in data["weeks"] if w.get("id") != wid]
     data["weeks"].insert(0, week_obj)
 
     NEWS_JSON.parent.mkdir(parents=True, exist_ok=True)
