@@ -16,6 +16,8 @@ from urllib.error import URLError
 from google import genai
 from google.genai import types
 
+from link_utils import normalize_http_url, url_is_reachable
+from news_sources import is_allowed_source_url
 from prompts import SYSTEM_PROMPT, NEWS_SEARCH_PROMPT
 
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3-flash-preview")
@@ -26,20 +28,28 @@ NEWS_JSON = BASE_DIR / "data" / "news.json"
 
 
 def get_week_info():
-    today = date.today()
-    iso = today.isocalendar()
+    """Use JST calendar date (GitHub Actions runs in UTC; avoid off-by-one week near midnight)."""
+    today_jst = datetime.now(JST).date()
+    iso = today_jst.isocalendar()
     year, week_num = iso[0], iso[1]
 
-    monday = today - timedelta(days=today.weekday())
+    monday = today_jst - timedelta(days=today_jst.weekday())
     sunday = monday + timedelta(days=6)
+
+    rolling_end = today_jst
+    rolling_start = today_jst - timedelta(days=6)
 
     date_range = f"{monday.strftime('%Y/%m/%d')}〜{sunday.strftime('%Y/%m/%d')}"
     current_week = f"W{week_num:02d} {year}"
     month_en = monday.strftime("%B")
     month_jp = f"{monday.month}月"
-    year_str = str(year)
+    year_str = str(today_jst.year)
+    rolling_range_jp = (
+        f"{rolling_start.strftime('%Y年%m月%d日')}〜{rolling_end.strftime('%Y年%m月%d日')}"
+    )
 
     return {
+        "today": today_jst,
         "year": year,
         "week_num": week_num,
         "week_id": f"{year}-W{week_num:02d}",
@@ -49,6 +59,13 @@ def get_week_info():
         "month": month_en,
         "month_jp": month_jp,
         "year_str": year_str,
+        "today_jst_iso": today_jst.isoformat(),
+        "rolling_start": rolling_start,
+        "rolling_end": rolling_end,
+        "rolling_start_iso": rolling_start.isoformat(),
+        "rolling_end_iso": rolling_end.isoformat(),
+        "rolling_range_jp": rolling_range_jp,
+        "current_year": str(today_jst.year),
     }
 
 
@@ -58,7 +75,23 @@ def build_prompt(week_info):
         current_week=week_info["current_week"],
         month=week_info["month"],
         year=week_info["year_str"],
+        today_jst_iso=week_info["today_jst_iso"],
+        rolling_start_iso=week_info["rolling_start_iso"],
+        rolling_end_iso=week_info["rolling_end_iso"],
+        rolling_range_jp=week_info["rolling_range_jp"],
+        current_year=week_info["current_year"],
     )
+
+
+def build_system_instruction(week_info) -> str:
+    anchor = (
+        f"\n\n【現在日時アンカー（JST）】\n"
+        f"- 今日は {week_info['today_jst_iso']} です。\n"
+        f"- 採用する記事の公開日は原則 {week_info['rolling_start_iso']}〜{week_info['rolling_end_iso']} "
+        f"（{week_info['rolling_range_jp']}）に収めてください。\n"
+        f"- いまは {week_info['current_year']} 年です。過去の例示（例: 2025年固定）に置き換えないでください。\n"
+    )
+    return SYSTEM_PROMPT.strip() + anchor
 
 
 def _response_text(response) -> str:
@@ -78,14 +111,13 @@ def _response_text(response) -> str:
     return "\n".join(parts_out).strip()
 
 
-def call_gemini(prompt: str) -> str:
+def call_gemini(prompt: str, system_instruction: str) -> str:
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         print("ERROR: GEMINI_API_KEY environment variable is not set.", file=sys.stderr)
         sys.exit(1)
 
     client = genai.Client(api_key=api_key)
-    system_instruction = SYSTEM_PROMPT.strip()
 
     base_config = {
         "system_instruction": system_instruction,
@@ -186,6 +218,66 @@ def load_news_json():
         return {"weeks": []}
 
 
+def parse_published_date(raw) -> date | None:
+    if raw is None:
+        return None
+    s = str(raw).strip()
+    if not s:
+        return None
+    for fmt in ("%Y.%m.%d", "%Y-%m-%d", "%Y/%m/%d"):
+        try:
+            return datetime.strptime(s, fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def filter_and_validate_articles(articles: list, week_info: dict) -> list:
+    """Drop disallowed hosts, unreachable URLs, and dates outside the rolling JST window."""
+    rolling_start = week_info["rolling_start"]
+    rolling_end = week_info["rolling_end"]
+
+    kept: list[dict] = []
+    for article in articles:
+        if not isinstance(article, dict):
+            continue
+        raw_url = article.get("source_url", "") or ""
+        norm = normalize_http_url(raw_url)
+        if norm == "#":
+            print(f"WARN: skip (bad URL): {raw_url!r}", file=sys.stderr)
+            continue
+        if not is_allowed_source_url(norm):
+            print(f"WARN: skip (domain not allowed): {raw_url!r}", file=sys.stderr)
+            continue
+        pub = parse_published_date(article.get("published_date"))
+        if pub is not None and (pub < rolling_start or pub > rolling_end):
+            print(
+                f"WARN: skip (published_date out of 7d window {rolling_start}..{rolling_end}): "
+                f"{article.get('title', '')[:40]!r} ({pub})",
+                file=sys.stderr,
+            )
+            continue
+        if not url_is_reachable(norm):
+            print(f"WARN: skip (URL not reachable): {norm}", file=sys.stderr)
+            continue
+        article["source_url"] = norm
+        kept.append(article)
+
+    if len(kept) < 5:
+        print(
+            f"ERROR: only {len(kept)} articles passed URL/date checks (need >= 5). "
+            "Retry the workflow or relax filters.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
+    # Exactly one featured: prefer model's featured among kept order
+    preferred_idx = next((i for i, a in enumerate(kept) if a.get("featured")), 0)
+    for i, a in enumerate(kept):
+        a["featured"] = i == preferred_idx
+    return kept
+
+
 def fetch_og_image(url):
     """Try to fetch the Open Graph image from a URL."""
     if not url or url == "#":
@@ -196,19 +288,24 @@ def fetch_og_image(url):
             html = resp.read(50000).decode("utf-8", errors="ignore")
         match = re.search(
             r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
-            html, re.IGNORECASE,
+            html,
+            re.IGNORECASE,
         )
         if not match:
             match = re.search(
                 r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
-                html, re.IGNORECASE,
+                html,
+                re.IGNORECASE,
             )
         if match:
             img_url = match.group(1)
             if img_url.startswith("//"):
                 img_url = "https:" + img_url
-            print(f"  OG image found for {url}")
-            return img_url
+            img_norm = normalize_http_url(img_url)
+            if img_norm != "#" and url_is_reachable(img_norm, timeout=12.0):
+                print(f"  OG image OK for {url}")
+                return img_norm
+            print(f"  OG image unreachable, skipping for {url}", file=sys.stderr)
     except (URLError, OSError, UnicodeDecodeError) as e:
         print(f"  Could not fetch OG image for {url}: {e}")
     return None
@@ -217,22 +314,35 @@ def fetch_og_image(url):
 def main():
     week_info = get_week_info()
     print(f"Generating content for {week_info['week_id']} ({week_info['date_range']})")
+    print(
+        f"JST rolling window: {week_info['rolling_start_iso']} .. {week_info['rolling_end_iso']}",
+        file=sys.stderr,
+    )
 
     prompt = build_prompt(week_info)
+    system_instruction = build_system_instruction(week_info)
 
     try:
-        raw_text = call_gemini(prompt)
+        raw_text = call_gemini(prompt, system_instruction)
     except Exception as e:
         print(f"ERROR: Gemini API call failed: {e}", file=sys.stderr)
         sys.exit(1)
 
     content = extract_json_from_text(raw_text)
+    articles_in = content.get("articles", [])
+    if not isinstance(articles_in, list):
+        print("ERROR: articles is not a list.", file=sys.stderr)
+        sys.exit(1)
+
+    articles = filter_and_validate_articles(articles_in, week_info)
 
     published_at = datetime(
         week_info["monday"].year,
         week_info["monday"].month,
         week_info["monday"].day,
-        8, 0, 0,
+        8,
+        0,
+        0,
         tzinfo=JST,
     ).isoformat()
 
@@ -245,7 +355,7 @@ def main():
         "articles": [],
     }
 
-    for i, article in enumerate(content.get("articles", []), start=1):
+    for i, article in enumerate(articles, start=1):
         article["id"] = f"{week_info['week_id']}-{i:03d}"
         if not article.get("image_url"):
             og_img = fetch_og_image(article.get("source_url", ""))
