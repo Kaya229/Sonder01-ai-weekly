@@ -10,7 +10,9 @@ Claude API（web_search付き）でAI業界の最新ニュースを自動収集�
 
 - **フロントエンド:** Vanilla HTML + CSS + JS（フレームワーク不使用）
 - **コンテンツ生成:** Python + Anthropic Claude API（claude-sonnet-4-5 + web_search）
-- **自動化:** GitHub Actions（毎週月曜 09:00 JST）
+- **自動化:** GitHub Actions（毎週月曜 09:00 JST） + OpenClaw（通知・レビュー補助）
+- **通知:** Discord Webhook（PR 作成時に自動通知）
+- **品質チェック:** `scripts/review.py`（CI 自動実行 + OpenClaw から手動実行可）
 - **ホスティング:** GitHub Pages（無料）
 
 ## セットアップ手順
@@ -42,9 +44,12 @@ Settings → Pages → Source: **Deploy from a branch** → Branch: `main` / `ro
 
 Settings → Secrets and variables → Actions → New repository secret
 
-| Name | Value |
-|------|-------|
-| `ANTHROPIC_API_KEY` | Anthropic Console から取得した API キー |
+| Name | Value | 必須 |
+|------|-------|:----:|
+| `ANTHROPIC_API_KEY` | Anthropic Console から取得した API キー | Yes |
+| `DISCORD_WEBHOOK_URL` | Discord チャンネルの Webhook URL（通知用） | No |
+
+Discord Webhook の作成方法: Discord サーバー設定 → 連携サービス → ウェブフック → 新しいウェブフック
 
 ### 5. 初回コンテンツ生成（ローカル）
 
@@ -70,13 +75,33 @@ open index.html
 - Pull Request が自動作成されることを確認
 - レビュー後マージし、GitHub Pages でサイトを確認
 
-## 毎週の運用フロー（自動）
+## 毎週の運用フロー（ハイブリッド自動化）
+
+```
+月曜 09:00 JST
+  │
+  ▼  GitHub Actions
+  ├─ generate.py  → Claude API でニュース収集
+  ├─ build.py     → index.html 再構築
+  ├─ review.py    → 品質チェック（結果を PR に記載）
+  ├─ PR 作成      → weekly/YYYY-WXX ブランチ
+  └─ Discord 通知 → レビュー依頼を Webhook で送信
+       │
+       ▼  OpenClaw (オプション)
+       ├─ 「PR確認して」→ エージェントが PR を読んでレビュー
+       └─ 「今週分を手動で生成して」→ ローカルで generate + build
+            │
+            ▼  人間
+            └─ PR をマージ → GitHub Pages 自動デプロイ
+```
 
 1. **毎週月曜 09:00 JST:** GitHub Actions が自動起動（cron `0 0 * * 1` UTC）
 2. Claude API（`secrets.ANTHROPIC_API_KEY` を使用）でニュース収集・コンテンツ生成
-3. `weekly/YYYY-WXX` ブランチに変更をコミットし、Pull Request を自動作成
-4. 担当者が PR をレビュー・マージ（5〜10分）
-5. main マージ後、GitHub Pages が自動デプロイ（1〜2分）
+3. `scripts/review.py` が品質チェックを実行、結果を PR 本文に埋め込み
+4. `weekly/YYYY-WXX` ブランチに変更をコミットし、Pull Request を自動作成
+5. Discord Webhook で通知（`DISCORD_WEBHOOK_URL` 設定時）
+6. 担当者が PR をレビュー・マージ（OpenClaw エージェントにレビュー補助を依頼可能）
+7. main マージ後、GitHub Pages が自動デプロイ（1〜2分）
 
 ## ディレクトリ構成
 
@@ -90,10 +115,13 @@ nsco-ai-weekly/
 ├── scripts/
 │   ├── generate.py             # Claude API コンテンツ生成
 │   ├── build.py                # news.json → index.html ビルド
+│   ├── review.py               # 品質チェック（CI + ローカル兼用）
 │   └── prompts.py              # Claude プロンプト定義
 ├── .github/
 │   └── workflows/
 │       └── weekly_update.yml   # GitHub Actions ワークフロー
+├── .openclaw/
+│   └── instructions.md         # OpenClaw エージェント用インストラクション
 ├── .env.example                # 環境変数テンプレート
 ├── .gitignore                  # .env / .venv / __pycache__ を除外
 ├── requirements.txt            # Python 依存関係
