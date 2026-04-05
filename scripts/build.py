@@ -7,13 +7,9 @@ import json
 import re
 import sys
 from html import escape
-from pathlib import Path
 
 from link_utils import normalize_http_url as normalize_source_url
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-NEWS_JSON = BASE_DIR / "data" / "news.json"
-INDEX_HTML = BASE_DIR / "index.html"
+from paths import INDEX_HTML, NEWS_JSON
 
 HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="ja">

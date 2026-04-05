@@ -4,10 +4,8 @@ from __future__ import annotations
 
 import json
 import sys
-from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-NEWS_JSON = BASE_DIR / "data" / "news.json"
+from paths import NEWS_JSON
 
 
 def load_latest_week():

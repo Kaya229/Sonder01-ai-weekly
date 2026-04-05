@@ -8,7 +8,6 @@ import os
 import sys
 import shutil
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 
 from google import genai
 from google.genai import types
@@ -20,13 +19,12 @@ from article_pipeline import (
     filter_and_validate_articles,
     parse_model_week_json,
 )
+from paths import NEWS_JSON
 from prompts import SYSTEM_PROMPT, NEWS_SEARCH_PROMPT
 
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3-flash-preview")
 
 JST = timezone(timedelta(hours=9))
-BASE_DIR = Path(__file__).resolve().parent.parent
-NEWS_JSON = BASE_DIR / "data" / "news.json"
 
 
 def get_week_info():
