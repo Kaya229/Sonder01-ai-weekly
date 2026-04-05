@@ -1,0 +1,43 @@
+name: Weekly Newsletter Notification
+
+on:
+  # 週次 PR（ラベル weekly-update または weekly-news）が main にマージされたとき
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+  workflow_dispatch:
+    inputs:
+      newsletter_url:
+        description: "週次ニュースのURL（省略時は config の websiteUrl）"
+        required: false
+        type: string
+
+jobs:
+  send-notification:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.merged == true &&
+       (contains(github.event.pull_request.labels.*.name, 'weekly-update') ||
+        contains(github.event.pull_request.labels.*.name, 'weekly-news')))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install nodemailer
+        run: npm install nodemailer
+
+      - name: Send newsletter emails
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          NEWSLETTER_URL: ${{ github.event.inputs.newsletter_url || '' }}
+        run: npx tsx scripts/send-newsletter-notification.ts

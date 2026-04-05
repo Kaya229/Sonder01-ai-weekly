@@ -1,0 +1,19 @@
+{
+  "subscribers": [
+    {
+      "email": "t.kayamori00@gmail.com",
+      "name": "Kayamori",
+      "addedAt": "2026-04-05"
+    },
+    {
+      "email": "nitta.01.09018502@nationalsoftware.co.jp",
+      "name": "Nitta",
+      "addedAt": "2026-04-05"
+    }
+  ],
+  "newsletter": {
+    "websiteUrl": "https://kaya229.github.io/nsco-ai-weekly",
+    "fromName": "NSCo AI Weekly",
+    "subject": "週次ニュースが発行されました"
+  }
+}

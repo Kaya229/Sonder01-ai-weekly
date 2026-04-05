@@ -48,6 +48,10 @@ Settings → Secrets and variables → Actions → New repository secret
 |------|-------|:----:|
 | `ANTHROPIC_API_KEY` | Anthropic Console から取得した API キー | Yes |
 | `DISCORD_WEBHOOK_URL` | Discord チャンネルの Webhook URL（通知用） | No |
+| `SMTP_HOST` | メール送信（週次マージ後の購読者通知） | No |
+| `SMTP_PORT` | SMTP ポート（未設定時は 587） | No |
+| `SMTP_USER` | SMTP 認証ユーザー | No |
+| `SMTP_PASS` | SMTP パスワード / アプリパスワード | No |
 
 Discord Webhook の作成方法: Discord サーバー設定 → 連携サービス → ウェブフック → 新しいウェブフック
 
@@ -103,6 +107,7 @@ open index.html
             │
             ▼  人間
             └─ PR をマージ → GitHub Pages 自動デプロイ
+                              → 購読者へメール（weekly-update ラベル付きマージ時、SMTP 設定時）
 ```
 
 1. **毎週月曜 09:00 JST:** GitHub Actions が自動起動（cron `0 0 * * 1` UTC）
@@ -112,6 +117,7 @@ open index.html
 5. Discord Webhook で通知（`DISCORD_WEBHOOK_URL` 設定時）
 6. 担当者が PR をレビュー・マージ（OpenClaw エージェントにレビュー補助を依頼可能）
 7. main マージ後、GitHub Pages が自動デプロイ（1〜2分）
+8. 週次 PR に `weekly-update`（または `weekly-news`）ラベルが付いたままマージされた場合、Actions の **Weekly Newsletter Notification** が購読者へメール送信（`SMTP_*` Secrets と `config/newsletter-subscribers.json` が必要）
 
 ## ディレクトリ構成
 
@@ -127,10 +133,14 @@ nsco-ai-weekly/
 │   ├── build.py                # news.json → index.html ビルド
 │   ├── review.py               # 品質チェック（CI + ローカル兼用）
 │   ├── discord_embed.py        # Discord 通知ペイロード（CI）
+│   ├── send-newsletter-notification.ts  # メール通知（CI、Node + nodemailer）
 │   └── prompts.py              # Claude プロンプト定義
+├── config/
+│   └── newsletter-subscribers.json  # 週次メール購読者（SMTP 通知用）
 ├── .github/
 │   └── workflows/
-│       └── weekly_update.yml   # GitHub Actions ワークフロー
+│       ├── weekly_update.yml          # 月曜自動生成 + PR + Discord
+│       └── weekly-newsletter-notify.yml  # main マージ後のメール配信
 ├── .openclaw/
 │   └── instructions.md         # OpenClaw エージェント用インストラクション
 ├── .env.example                # 環境変数テンプレート
