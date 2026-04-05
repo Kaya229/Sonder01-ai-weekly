@@ -69,7 +69,7 @@ def call_claude(prompt):
     print("Calling Claude API with web_search tool...")
 
     response = client.messages.create(
-        model="claude-sonnet-4-5-20250514",
+        model="claude-sonnet-4-6-20250217",
         max_tokens=4096,
         system=SYSTEM_PROMPT,
         tools=[{"type": "web_search_20250305", "name": "web_search"}],
