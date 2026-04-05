@@ -82,9 +82,15 @@ jobs:
             - [ ] 記事タイトルが日本語で自然か
             - [ ] 全URLが有効か（開いて確認）
             - [ ] featured記事が適切に選ばれているか
-          labels: |
-            weekly-update
-            automated
+
+      - name: Label pull request
+        if: steps.create_pr.outputs.pull-request-number != ''
+        run: |
+          gh pr edit "${{ steps.create_pr.outputs.pull-request-number }}" \
+            --add-label "weekly-update" \
+            --add-label "automated"
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Notify Discord
         if: env.DISCORD_WEBHOOK_URL != ''
