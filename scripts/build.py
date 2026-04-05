@@ -8,7 +8,8 @@ import re
 import sys
 from html import escape
 from pathlib import Path
-from urllib.parse import urlsplit, urlunsplit
+
+from link_utils import normalize_http_url as normalize_source_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 NEWS_JSON = BASE_DIR / "data" / "news.json"
@@ -115,44 +116,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <script src="script.js"></script>
 </body>
 </html>"""
-
-
-def normalize_source_url(raw: str) -> str:
-    """
-    Force absolute http(s) URLs for article links.
-
-    Without a scheme, browsers resolve href against the site origin (breaks on GitHub Pages
-    /project/ or Vercel subpaths). Model output may omit https:// or use host-only strings.
-    """
-    if raw is None:
-        return "#"
-    u = str(raw).strip()
-    if not u or u == "#":
-        return "#"
-    if (u.startswith('"') and u.endswith('"')) or (u.startswith("'") and u.endswith("'")):
-        u = u[1:-1].strip()
-    if u.startswith("//"):
-        u = "https:" + u
-    if not re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", u):
-        if u.startswith("/"):
-            return "#"
-        host_candidate = u.split("/", 1)[0].split("?", 1)[0]
-        if "." in host_candidate and " " not in host_candidate and ".." not in host_candidate:
-            u = "https://" + u
-        else:
-            return "#"
-    try:
-        parts = urlsplit(u)
-        if not parts.netloc:
-            return "#"
-        scheme = (parts.scheme or "https").lower()
-        if scheme not in ("http", "https"):
-            return "#"
-        netloc = parts.netloc.lower()
-        u = urlunsplit((scheme, netloc, parts.path, parts.query, parts.fragment))
-    except (ValueError, TypeError):
-        return "#"
-    return u
 
 
 def attr_escape_url(url: str) -> str:
