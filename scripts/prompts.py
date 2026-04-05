@@ -44,27 +44,39 @@ NSCoについて:
 """
 
 NEWS_SEARCH_PROMPT = """
+【実行時点の暦（JST）】
+- 今日の日付: {today_jst_iso}
+- 対象ウィンドウ（直近7日・両端含む）: {rolling_start_iso} 〜 {rolling_end_iso} （{rolling_range_jp}）
+- 今週のISO週（月〜日）: {date_range}
+- 現在の西暦年: {current_year} 年（学習データの「例示年」に置き換えないこと）
+
+【期間の厳守 — 最重要】
+- Google 検索グラウンディングで**必ず上記の直近7日間**に公開・更新された記事を優先して選ぶこと。
+- **{current_year}年より前だけ**を扱う古い記事を「今週のニュース」として混ぜないこと（アーカイブの再掲載のみの記事は除外）。
+- 各記事の published_date は **{rolling_start_iso}〜{rolling_end_iso} の範囲**に収まる日付を入れること（実際の公開日。不明なら検索で確認）。
+- week_label / summary / タイトルは、上記の**実際の今日の年・月**と整合させること（例: 2025年固定のテンプレにしない）。
+
 今週（{date_range}）の最重要AIニュースを調査してください。
 週ID・時期の目安: {current_week} / {month} {year}
 
 【出典の制約】記事の source_url は次のドメインのみ使用すること:
 """ + allowed_sources_markdown() + """
 
-検索・収集のヒント（site: を活用し、実在URLを確認すること）:
-1. site:ainow.jp OR site:ainow.ai — 日本語AIニュース・解説
-2. site:itmedia.co.jp AI OR 生成AI OR 人工知能 — ITmedia NEWS / AI+ 系
-3. site:ledge.ai — AIビジネス・導入事例
-4. site:zenn.dev 生成AI OR LLM OR AI — Zenn のAI関連記事
-5. site:yoshikazunomori.com
-6. site:therundown.ai — The Rundown AI
-7. site:arxiv.org list/cs.AI OR cs.LG OR 人工知能 — プレプリント（AI関連）
-8. site:huggingface.co blog OR papers — Hugging Face
-9. site:techcrunch.com artificial intelligence OR AI — TechCrunch AI 関連
+検索・収集のヒント（site: と **{current_year}** / 「今週」「直近1週間」を組み合わせ、実在URLを開いて確認すること）:
+1. site:ainow.jp OR site:ainow.ai {current_year} AI OR 生成AI
+2. site:itmedia.co.jp {current_year} AI OR 生成AI OR 人工知能
+3. site:ledge.ai {current_year}
+4. site:zenn.dev 生成AI OR LLM （新着・最近の記事を優先）
+5. site:yoshikazunomori.com {current_year}
+6. site:therundown.ai {current_year}
+7. site:arxiv.org {current_year} OR 直近 — プレプリント（AI関連）
+8. site:huggingface.co blog {current_year}
+9. site:techcrunch.com {current_year} artificial intelligence OR AI
 
 収集後、以下のJSON形式で出力してください（余分なテキストなし）:
 
 {{
-  "week_label": "2025年X月第X週（X/X〜X/X）",
+  "week_label": "{current_year}年X月第X週（X/X〜X/X）",
   "hero_title": "今週を一言で表す見出し（20〜30字、インパクト重視）",
   "summary": "今週のAI業界全体の動向サマリー（500字程度の日本語。ビジネスパーソン向けに、なぜ重要かを含めて解説。NSCo視点でのインサイトを最後に1〜2文加える）",
   "articles": [
@@ -74,7 +86,7 @@ NEWS_SEARCH_PROMPT = """
       "excerpt": "一言コメント（60〜80字。何が起きたか＋なぜ重要かを簡潔に）",
       "reason": "NSCo視点でのおすすめ理由（30〜50字）",
       "source_name": "メディア名（上記ホワイトリストに対応する正式名）",
-      "source_url": "上記ドメインの実在する記事URLのみ",
+      "source_url": "上記ドメインの実在する記事URLのみ（ブラウザで開いて本文が表示されるもの）",
       "published_date": "YYYY.MM.DD",
       "featured": false
     }}
@@ -84,7 +96,7 @@ NEWS_SEARCH_PROMPT = """
 注意:
 - articlesは5件以上10件以下
 - 最も重要な記事1件にのみ "featured": true を設定（残りはfalse）
-- source_urlはホワイトリスト内ドメインの実在URLのみ（推測・ダミー禁止）
+- source_urlはホワイトリスト内ドメインの実在URLのみ（推測・ダミー禁止）。**404や一覧ページに飛ばないこと。**
 - すべての出力は日本語
 - JSONのみ出力すること
 """
