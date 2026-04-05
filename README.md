@@ -13,7 +13,21 @@ Claude API（web_search付き）でAI業界の最新ニュースを自動収集�
 - **自動化:** GitHub Actions（毎週月曜 09:00 JST） + OpenClaw（通知・レビュー補助）
 - **通知:** Discord Webhook（PR 作成時に自動通知）
 - **品質チェック:** `scripts/review.py`（CI 自動実行 + OpenClaw から手動実行可）
-- **ホスティング:** GitHub Pages（無料）
+- **ホスティング:** GitHub Pages（無料）。Vercel への接続は任意
+
+### Vercel 連携時の注意（コミット作者メール）
+
+Vercel が GitHub と連携している場合、**コミットの author / committer のメールアドレスが GitHub アカウントと一致している必要**があります。macOS の自動生成メール（例: `user@hostname.local`）のままコミットすると、デプロイが次の理由で失敗します。
+
+> No GitHub account was found matching the commit author email address
+
+**対処:** このリポジトリで作業する前に、GitHub の [メール設定](https://github.com/settings/emails) にある **検証済みメール**、または **noreply**（`ID+username@users.noreply.github.com` など）を設定してください。
+
+```bash
+cd /path/to/nsco-ai-weekly
+git config user.email "YOUR_VERIFIED_OR_NOREPLY_EMAIL"
+git config user.name "Your Name"
+```
 
 ## セットアップ手順
 
