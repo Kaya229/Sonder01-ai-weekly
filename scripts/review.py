@@ -6,12 +6,10 @@ Exit code 0 = pass, 1 = fail (blocking issues found).
 
 import json
 import sys
-from pathlib import Path
 
+from article_pipeline import MIN_WEEK_ARTICLES
+from news_io import load_latest_week
 from news_sources import ALLOWED_SOURCE_HOST_SUFFIXES, is_allowed_source_url
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-NEWS_JSON = BASE_DIR / "data" / "news.json"
 
 VALID_CATEGORIES = {
     "モデルリリース",
@@ -21,22 +19,6 @@ VALID_CATEGORIES = {
     "研究・技術",
     "企業・投資",
 }
-
-
-def load_latest_week():
-    if not NEWS_JSON.exists():
-        print("ERROR: data/news.json not found", file=sys.stderr)
-        sys.exit(1)
-
-    with open(NEWS_JSON, "r", encoding="utf-8") as f:
-        data = json.load(f)
-
-    weeks = data.get("weeks", [])
-    if not weeks:
-        print("ERROR: no weeks in news.json", file=sys.stderr)
-        sys.exit(1)
-
-    return weeks[0]
 
 
 def review(week):
@@ -59,8 +41,8 @@ def review(week):
     elif len(summary) > 1000:
         warnings.append(f"summary が長い可能性 ({len(summary)}文字、目安500字)")
 
-    if len(articles) < 4:
-        issues.append(f"記事数が少なすぎます ({len(articles)}件、最低4件)")
+    if len(articles) < MIN_WEEK_ARTICLES:
+        issues.append(f"記事数が少なすぎます ({len(articles)}件、最低{MIN_WEEK_ARTICLES}件)")
     elif len(articles) > 10:
         warnings.append(f"記事数が多めです ({len(articles)}件、目安5〜10件)")
 

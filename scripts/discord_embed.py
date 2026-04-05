@@ -21,27 +21,12 @@ import json
 import os
 import sys
 import urllib.parse
-from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-NEWS_JSON = BASE_DIR / "data" / "news.json"
+from news_io import load_latest_week
 
 DEFAULT_SITE = "https://kaya229.github.io/nsco-ai-weekly"
 COLOR_OK = 0x43B581
 COLOR_WARN = 0xFAA61A
-
-
-def load_latest_week():
-    if not NEWS_JSON.exists():
-        print("ERROR: data/news.json not found", file=sys.stderr)
-        sys.exit(1)
-    with open(NEWS_JSON, "r", encoding="utf-8") as f:
-        data = json.load(f)
-    weeks = data.get("weeks", [])
-    if not weeks:
-        print("ERROR: no weeks in news.json", file=sys.stderr)
-        sys.exit(1)
-    return weeks[0]
 
 
 def truncate(s: str, max_len: int) -> str:
