@@ -51,6 +51,16 @@ Settings → Secrets and variables → Actions → New repository secret
 
 Discord Webhook の作成方法: Discord サーバー設定 → 連携サービス → ウェブフック → 新しいウェブフック
 
+通知内容（`scripts/discord_embed.py` が生成）:
+
+- **運用状況:** 生成〜品質チェック完了、Actions の Run リンク
+- **PR:** レビュー・マージ用リンク
+- **本番サイト:** GitHub Pages の URL（**マージ後**に反映）
+- **この PR ブランチの `index.html`:** GitHub 上でファイルを開く
+- **簡易 HTML プレビュー:** htmlpreview（CSS が崩れる場合あり）
+- **今週の `news.json`:** データ確認用
+- **今週の見出し** と **各記事の原文リンク**（`source_url`）一覧
+
 ### 5. 初回コンテンツ生成（ローカル）
 
 ```bash
@@ -116,6 +126,7 @@ nsco-ai-weekly/
 │   ├── generate.py             # Claude API コンテンツ生成
 │   ├── build.py                # news.json → index.html ビルド
 │   ├── review.py               # 品質チェック（CI + ローカル兼用）
+│   ├── discord_embed.py        # Discord 通知ペイロード（CI）
 │   └── prompts.py              # Claude プロンプト定義
 ├── .github/
 │   └── workflows/

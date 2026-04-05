@@ -44,14 +44,6 @@ jobs:
           cat /tmp/review.txt >> "$GITHUB_OUTPUT"
           echo "REVIEW_EOF" >> "$GITHUB_OUTPUT"
 
-      - name: Quality review (Discord payload)
-        id: discord_payload
-        run: |
-          PAYLOAD=$(python scripts/review.py --discord)
-          echo "DISCORD_JSON<<DISCORD_EOF" >> "$GITHUB_OUTPUT"
-          echo "$PAYLOAD" >> "$GITHUB_OUTPUT"
-          echo "DISCORD_EOF" >> "$GITHUB_OUTPUT"
-
       - name: Get week ID
         id: week
         run: |
@@ -97,31 +89,17 @@ jobs:
         if: env.DISCORD_WEBHOOK_URL != ''
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
+          NOTIFY_WEEK_ID: ${{ steps.week.outputs.WEEK_ID }}
+          NOTIFY_BRANCH: weekly/${{ steps.week.outputs.WEEK_ID }}
+          NOTIFY_PR_URL: ${{ steps.create_pr.outputs.pull-request-url }}
+          SITE_URL: https://kaya229.github.io/nsco-ai-weekly
         run: |
-          PR_URL="${{ steps.create_pr.outputs.pull-request-url }}"
-          WEEK_ID="${{ steps.week.outputs.WEEK_ID }}"
-
-          if [ -n "$PR_URL" ]; then
-            LINK_TEXT="[PR を確認する](${PR_URL})"
-          else
-            LINK_TEXT="変更なし（新しい記事が生成されなかった可能性）"
-          fi
-
-          PAYLOAD=$(cat <<'EOFPAYLOAD'
-          {
-            "embeds": [{
-              "title": "📰 NSCo AI Weekly — WEEK_PLACEHOLDER",
-              "description": "週次更新の PR が作成されました。\n\nLINK_PLACEHOLDER",
-              "color": 4437377,
-              "footer": {"text": "GitHub Actions — Monday 09:00 JST"}
-            }]
-          }
-          EOFPAYLOAD
-          )
-
-          PAYLOAD=$(echo "$PAYLOAD" | sed "s|WEEK_PLACEHOLDER|${WEEK_ID}|g; s|LINK_PLACEHOLDER|${LINK_TEXT}|g")
-
+          python scripts/discord_embed.py > /tmp/discord-payload.json
           curl -sf -o /dev/null \
             -H "Content-Type: application/json" \
-            -d "$PAYLOAD" \
+            -d @/tmp/discord-payload.json \
             "$DISCORD_WEBHOOK_URL"
