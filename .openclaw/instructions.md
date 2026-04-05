@@ -13,7 +13,7 @@
 
 ### 手動生成
 「今週分を生成して」と言われたら:
-1. `.env` から ANTHROPIC_API_KEY を環境変数に読み込む: `set -a && source .env && set +a`
+1. `.env` から GEMINI_API_KEY を環境変数に読み込む: `set -a && source .env && set +a`
 2. `.venv/bin/python scripts/generate.py` を実行
 3. `.venv/bin/python scripts/build.py` を実行
 4. `.venv/bin/python scripts/review.py` で品質チェック
@@ -34,7 +34,7 @@
 - source_url: 実在する URL
 
 ## ファイル構成
-- `scripts/generate.py` — Claude API でニュース収集・構造化
+- `scripts/generate.py` — Gemini API でニュース収集・構造化
 - `scripts/build.py` — news.json → index.html ビルド
 - `scripts/review.py` — 品質チェック（`--discord` で webhook ペイロード出力）
 - `data/news.json` — 全週データ（追記型、削除禁止）

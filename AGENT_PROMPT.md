@@ -12,22 +12,22 @@ NSCo AI Weeklyの週次更新を実行してください。以下の手順を順
 ## プロジェクト情報
 - リポジトリ: /Users/tyler_mac/NSCo-AI情報/nsco-ai-weekly
 - GitHub: https://github.com/Kaya229/nsco-ai-weekly
-- 技術: Python + Anthropic Claude API (web_search) → 静的HTML生成 → GitHub Pages
+- 技術: Python + Google Gemini API (gemini-3-flash-preview + Google 検索) → 静的HTML生成 → GitHub Pages
 
 ## 実行手順
 
 ### Step 1: 環境準備
 1. `nsco-ai-weekly` ディレクトリに移動
-2. `.env` ファイルが存在するか確認。なければ `.env.example` をコピーして作成し、ANTHROPIC_API_KEYの設定を私に確認する
+2. `.env` ファイルが存在するか確認。なければ `.env.example` をコピーして作成し、GEMINI_API_KEY の設定を私に確認する
 3. `pip install -r requirements.txt` で依存関係をインストール
-4. `.env` から ANTHROPIC_API_KEY を読み込んで環境変数にセットする
+4. `.env` から GEMINI_API_KEY を読み込んで環境変数にセットする
 
 ### Step 2: コンテンツ生成
 1. `python scripts/generate.py` を実行
-2. Claude API がweb_searchで最新AIニュースを収集し、`data/news.json` に今週分を追記する
+2. Gemini API が Google 検索グラウンディングで最新AIニュースを収集し、`data/news.json` に今週分を追記する
 3. 実行結果を確認 — 「Successfully generated YYYY-WXX with N articles」が表示されれば成功
 4. エラーが出た場合:
-   - ANTHROPIC_API_KEY未設定 → `.env` を確認して再実行
+   - GEMINI_API_KEY 未設定 → `.env` を確認して再実行
    - APIエラー → エラー内容を報告して私に確認を求める
 
 ### Step 3: HTMLビルド
@@ -65,8 +65,8 @@ NSCo AI Weeklyの週次更新を実行してください。以下の手順を順
 - GitHub Pages: https://kaya229.github.io/nsco-ai-weekly/
 
 ## 注意事項
-- ANTHROPIC_API_KEYが未設定の場合は必ず私に確認すること（勝手にスキップしない）
-- generate.pyの実行には30秒〜2分かかることがある（web_search含むため）
+- GEMINI_API_KEY が未設定の場合は必ず私に確認すること（勝手にスキップしない）
+- generate.pyの実行には30秒〜2分かかることがある（検索グラウンディング含む）
 - news.jsonは追記型 — 既存の週データを消さないこと
 - エラーが起きたら自己判断で修正せず、まず報告すること
 ```

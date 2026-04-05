@@ -2,14 +2,14 @@
 
 毎週月曜日に自動更新されるNSCo向けAIニュースダイジェストサイト。
 
-Claude API（web_search付き）でAI業界の最新ニュースを自動収集・キュレーションし、GitHub Actionsで週次PR生成 → レビュー → GitHub Pagesにデプロイする仕組みです。
+Google Gemini API（Google 検索グラウンディング付き、`gemini-3-flash-preview`）でAI業界の最新ニュースを自動収集・キュレーションし、GitHub Actionsで週次PR生成 → レビュー → GitHub Pagesにデプロイする仕組みです。
 
 > **ローカルパス:** OpenClaw 既定ワークスペース直下 `~/.openclaw/workspace/nsco-ai-weekly/`
 
 ## 技術スタック
 
 - **フロントエンド:** Vanilla HTML + CSS + JS（フレームワーク不使用）
-- **コンテンツ生成:** Python + Anthropic Claude API（claude-sonnet-4-5 + web_search）
+- **コンテンツ生成:** Python + Google Gemini API（`gemini-3-flash-preview` + Google 検索グラウンディング）
 - **自動化:** GitHub Actions（毎週月曜 09:00 JST） + OpenClaw（通知・レビュー補助）
 - **通知:** Discord Webhook（PR 作成時に自動通知）
 - **品質チェック:** `scripts/review.py`（CI 自動実行 + OpenClaw から手動実行可）
@@ -62,12 +62,14 @@ Settings → Secrets and variables → Actions → New repository secret
 
 | Name | Value | 必須 |
 |------|-------|:----:|
-| `ANTHROPIC_API_KEY` | Anthropic Console から取得した API キー | Yes |
+| `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/apikey) などで取得した API キー | Yes |
 | `DISCORD_WEBHOOK_URL` | Discord チャンネルの Webhook URL（通知用） | No |
 | `SMTP_HOST` | メール送信（週次マージ後の購読者通知） | No |
 | `SMTP_PORT` | SMTP ポート（未設定時は 587） | No |
 | `SMTP_USER` | SMTP 認証ユーザー | No |
 | `SMTP_PASS` | SMTP パスワード / アプリパスワード | No |
+
+週次生成はデフォルトでモデル `gemini-3-flash-preview` を使います。ローカルでは環境変数 `GEMINI_MODEL` で上書きできます。
 
 Discord Webhook の作成方法: Discord サーバー設定 → 連携サービス → ウェブフック → 新しいウェブフック
 
@@ -86,7 +88,7 @@ Discord Webhook の作成方法: Discord サーバー設定 → 連携サービ�
 ```bash
 cd ~/.openclaw/workspace/nsco-ai-weekly
 cp .env.example .env
-# .env に実際のAPIキーを記入
+# .env に GEMINI_API_KEY を記入
 
 python3 -m venv .venv
 source .venv/bin/activate
@@ -111,7 +113,7 @@ open index.html
 月曜 09:00 JST
   │
   ▼  GitHub Actions
-  ├─ generate.py  → Claude API でニュース収集
+  ├─ generate.py  → Gemini API でニュース収集
   ├─ build.py     → index.html 再構築
   ├─ review.py    → 品質チェック（結果を PR に記載）
   ├─ PR 作成      → weekly/YYYY-WXX ブランチ
@@ -127,7 +129,7 @@ open index.html
 ```
 
 1. **毎週月曜 09:00 JST:** GitHub Actions が自動起動（cron `0 0 * * 1` UTC）
-2. Claude API（`secrets.ANTHROPIC_API_KEY` を使用）でニュース収集・コンテンツ生成
+2. Gemini API（`secrets.GEMINI_API_KEY` を使用）でニュース収集・コンテンツ生成
 3. `scripts/review.py` が品質チェックを実行、結果を PR 本文に埋め込み
 4. `weekly/YYYY-WXX` ブランチに変更をコミットし、Pull Request を自動作成
 5. Discord Webhook で通知（`DISCORD_WEBHOOK_URL` 設定時）
@@ -145,12 +147,12 @@ nsco-ai-weekly/
 ├── data/
 │   └── news.json               # 全週次データ（追記型）
 ├── scripts/
-│   ├── generate.py             # Claude API コンテンツ生成
+│   ├── generate.py             # Gemini API コンテンツ生成
 │   ├── build.py                # news.json → index.html ビルド
 │   ├── review.py               # 品質チェック（CI + ローカル兼用）
 │   ├── discord_embed.py        # Discord 通知ペイロード（CI）
 │   ├── send-newsletter-notification.ts  # メール通知（CI、Node + nodemailer）
-│   └── prompts.py              # Claude プロンプト定義
+│   └── prompts.py              # 生成プロンプト定義
 ├── config/
 │   └── newsletter-subscribers.json  # 週次メール購読者（SMTP 通知用）
 ├── .github/
@@ -170,7 +172,7 @@ nsco-ai-weekly/
 | 項目 | 費用 |
 |------|------|
 | GitHub Actions | 無料枠内（月2000分、本ワークフローは約3〜5分/週） |
-| Anthropic API | 約$0.10〜$0.30/回（web_search込み） |
+| Gemini API | 利用プラン・モデルに依存（Google AI Studio の料金表を参照） |
 | GitHub Pages | 無料 |
 
 ## カスタマイズ

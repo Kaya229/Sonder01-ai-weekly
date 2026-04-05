@@ -9,7 +9,7 @@ alwaysApply: false
 「週次更新」「weekly update」「ニュース更新」「コンテンツ生成」などのキーワードで起動する。
 
 ## プロジェクト概要
-- Anthropic Claude API (claude-sonnet-4-5 + web_search) でAIニュースを自動収集
+- Google Gemini API (`gemini-3-flash-preview` + Google 検索グラウンディング) でAIニュースを自動収集
 - `scripts/generate.py` → `data/news.json` にニュースデータを追記
 - `scripts/build.py` → `news.json` から `index.html` を再構築
 - GitHub Pages でホスティング (https://kaya229.github.io/nsco-ai-weekly/)
@@ -17,7 +17,7 @@ alwaysApply: false
 ## 実行フロー
 
 ### 1. 環境チェック
-- `.env` の存在を確認。なければユーザーに `ANTHROPIC_API_KEY` を聞く
+- `.env` の存在を確認。なければユーザーに `GEMINI_API_KEY` を聞く
 - `.env` から環境変数を読み込む: `export $(grep -v '^#' .env | xargs)`
 - `pip install -r requirements.txt`
 
@@ -26,7 +26,7 @@ alwaysApply: false
 python scripts/generate.py
 ```
 - 成功: 「Successfully generated YYYY-WXX with N articles」
-- API実行に30秒〜2分かかる（web_search含む）
+- API実行に30秒〜2分かかる（検索グラウンディング含む）
 - 失敗時はエラー内容をユーザーに報告し、自動リトライしない
 
 ### 3. HTMLビルド
@@ -66,7 +66,7 @@ featured:   [記事タイトル]
 ```
 
 ## 重要ルール
-- `ANTHROPIC_API_KEY` が未設定なら絶対に generate.py を実行しない
+- `GEMINI_API_KEY` が未設定なら絶対に generate.py を実行しない
 - `data/news.json` は追記型。既存の週データを絶対に削除しない
 - エラー時は自己修正せず、ユーザーに報告して指示を仰ぐ
 - コミットメッセージは必ず `content: weekly update YYYY-WXX` の形式

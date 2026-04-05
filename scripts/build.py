@@ -105,7 +105,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <span class="footer-copy">&copy; 2025 NSCo. 毎週月曜日更新。</span>
       </div>
       <div class="footer-right">
-        <span class="powered-badge">Powered by Claude API</span>
+        <span class="powered-badge">Powered by Gemini API</span>
       </div>
     </div>
   </footer>
