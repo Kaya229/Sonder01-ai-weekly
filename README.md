@@ -64,10 +64,14 @@ Settings → Secrets and variables → Actions → New repository secret
 |------|-------|:----:|
 | `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/apikey) などで取得した API キー | Yes |
 | `DISCORD_WEBHOOK_URL` | Discord チャンネルの Webhook URL（通知用） | No |
-| `SMTP_HOST` | メール送信（週次マージ後の購読者通知） | No |
+| `RESEND_API_KEY` | [Resend](https://resend.com) API キー（**GitHub Actions からの送信に推奨**） | No |
+| `RESEND_FROM` | Resend で検証済みの送信元（例: `NSCo AI Weekly <news@yourdomain.com>`） | `RESEND_API_KEY` 使用時は必須 |
+| `SMTP_HOST` | 社内 / Gmail 等の SMTP（ランナーから到達できる場合のみ） | No |
 | `SMTP_PORT` | SMTP ポート（未設定時は 587） | No |
 | `SMTP_USER` | SMTP 認証ユーザー | No |
 | `SMTP_PASS` | SMTP パスワード / アプリパスワード | No |
+
+**週次メール（GitHub Actions）:** `RESEND_API_KEY` が設定されているときは **Resend の HTTPS API** を使います（外向き SMTP 接続は不要）。社内メールサーバは多くの場合 GitHub のランナー IP から遮断されるため、Actions では Resend（または SendGrid 等の同様の API）を使う構成を推奨します。`RESEND_*` が無い場合のみ `SMTP_*` にフォールバックします。
 
 週次生成はデフォルトでモデル `gemini-3-flash-preview` を使います。ローカルでは環境変数 `GEMINI_MODEL` で上書きできます。
 
@@ -125,7 +129,7 @@ open index.html
             │
             ▼  人間
             └─ PR をマージ → GitHub Pages 自動デプロイ
-                              → 購読者へメール（weekly-update ラベル付きマージ時、SMTP 設定時）
+                              → 購読者へメール（weekly-update ラベル付きマージ時、`RESEND_*` または `SMTP_*` 設定時）
 ```
 
 1. **毎週月曜 09:00 JST:** GitHub Actions が自動起動（cron `0 0 * * 1` UTC）
@@ -135,7 +139,7 @@ open index.html
 5. Discord Webhook で通知（`DISCORD_WEBHOOK_URL` 設定時）
 6. 担当者が PR をレビュー・マージ（OpenClaw エージェントにレビュー補助を依頼可能）
 7. main マージ後、GitHub Pages が自動デプロイ（1〜2分）
-8. 週次 PR に `weekly-update`（または `weekly-news`）ラベルが付いたままマージされた場合、Actions の **Weekly Newsletter Notification** が購読者へメール送信（`SMTP_*` Secrets と `config/newsletter-subscribers.json` が必要）
+8. 週次 PR に `weekly-update`（または `weekly-news`）ラベルが付いたままマージされた場合、Actions の **Weekly Newsletter Notification** が購読者へメール送信（`RESEND_API_KEY` + `RESEND_FROM` または `SMTP_*` と `config/newsletter-subscribers.json`）
 
 ## ディレクトリ構成
 
@@ -151,10 +155,10 @@ nsco-ai-weekly/
 │   ├── build.py                # news.json → index.html ビルド
 │   ├── review.py               # 品質チェック（CI + ローカル兼用）
 │   ├── discord_embed.py        # Discord 通知ペイロード（CI）
-│   ├── send-newsletter-notification.ts  # メール通知（CI、Node + nodemailer）
+│   ├── send-newsletter-notification.ts  # メール通知（Resend API 優先、なければ nodemailer SMTP）
 │   └── prompts.py              # 生成プロンプト定義
 ├── config/
-│   └── newsletter-subscribers.json  # 週次メール購読者（SMTP 通知用）
+│   └── newsletter-subscribers.json  # 週次メール購読者リスト
 ├── .github/
 │   └── workflows/
 │       ├── weekly_update.yml          # 月曜自動生成 + PR + Discord

@@ -2,15 +2,20 @@
 /**
  * Weekly newsletter notification sender.
  *
- * Reads subscriber list from config/newsletter-subscribers.json and sends
- * an email notification via SMTP (nodemailer) to each registered address.
+ * Reads subscriber list from config/newsletter-subscribers.json.
  *
- * Required environment variables:
- *   SMTP_HOST     - SMTP server hostname (e.g. smtp.gmail.com)
- *   SMTP_PORT     - SMTP port (default: 587)
- *   SMTP_USER     - SMTP auth username
- *   SMTP_PASS     - SMTP auth password / app password
- *   NEWSLETTER_URL - (optional) override for the weekly news page URL
+ * Transport (first match wins):
+ *   1. RESEND_API_KEY — Resend HTTPS API (recommended for GitHub Actions; no corporate SMTP)
+ *   2. SMTP_* — nodemailer (works when the runner can reach your SMTP host)
+ *
+ * Resend env:
+ *   RESEND_API_KEY — API key from https://resend.com
+ *   RESEND_FROM    — Verified sender, e.g. "NSCo AI Weekly <news@yourdomain.com>"
+ *
+ * SMTP env:
+ *   SMTP_HOST, SMTP_USER, SMTP_PASS, optional SMTP_PORT
+ *
+ * Optional: NEWSLETTER_URL — override link in the email body
  */
 
 import { createTransport } from "nodemailer";
@@ -87,16 +92,60 @@ function buildTextBody(websiteUrl: string): string {
 	].join("\n");
 }
 
-async function main(): Promise<void> {
-	const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, NEWSLETTER_URL } =
-		process.env;
+interface ResendErrorBody {
+	message?: string;
+}
 
-	if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
-		console.error(
-			"Missing required env vars: SMTP_HOST, SMTP_USER, SMTP_PASS",
-		);
-		process.exit(1);
+async function sendViaResend(
+	apiKey: string,
+	from: string,
+	to: string,
+	subject: string,
+	html: string,
+	text: string,
+): Promise<void> {
+	const res = await fetch("https://api.resend.com/emails", {
+		method: "POST",
+		headers: {
+			Authorization: `Bearer ${apiKey}`,
+			"Content-Type": "application/json",
+		},
+		body: JSON.stringify({
+			from,
+			to: [to],
+			subject,
+			html,
+			text,
+		}),
+	});
+
+	if (!res.ok) {
+		let detail = res.statusText;
+		try {
+			const body = (await res.json()) as ResendErrorBody;
+			if (body.message) {
+				detail = body.message;
+			}
+		} catch {
+			const t = await res.text();
+			if (t) {
+				detail = t.slice(0, 500);
+			}
+		}
+		throw new Error(`Resend API ${res.status}: ${detail}`);
 	}
+}
+
+async function main(): Promise<void> {
+	const {
+		RESEND_API_KEY,
+		RESEND_FROM,
+		SMTP_HOST,
+		SMTP_PORT,
+		SMTP_USER,
+		SMTP_PASS,
+		NEWSLETTER_URL,
+	} = process.env;
 
 	const config = loadConfig();
 	const websiteUrl =
@@ -104,33 +153,77 @@ async function main(): Promise<void> {
 			? NEWSLETTER_URL
 			: config.newsletter.websiteUrl;
 
-	const transporter = createTransport({
-		host: SMTP_HOST,
-		port: Number(SMTP_PORT ?? "587"),
-		secure: Number(SMTP_PORT ?? "587") === 465,
-		auth: { user: SMTP_USER, pass: SMTP_PASS },
-	});
-
 	const htmlBody = buildHtmlBody(websiteUrl);
 	const textBody = buildTextBody(websiteUrl);
+	const subject = config.newsletter.subject;
 
 	let successCount = 0;
 	let failCount = 0;
 
-	for (const subscriber of config.subscribers) {
-		try {
-			await transporter.sendMail({
-				from: `"${config.newsletter.fromName}" <${SMTP_USER}>`,
-				to: subscriber.email,
-				subject: config.newsletter.subject,
-				text: textBody,
-				html: htmlBody,
-			});
-			console.log(`✓ Sent to ${subscriber.email}`);
-			successCount++;
-		} catch (err) {
-			console.error(`✗ Failed to send to ${subscriber.email}:`, err);
-			failCount++;
+	if (RESEND_API_KEY) {
+		const from = RESEND_FROM?.trim();
+		if (!from) {
+			console.error(
+				"RESEND_FROM is required with RESEND_API_KEY (example: \"NSCo AI Weekly <news@your-verified-domain.com>\").",
+			);
+			console.error(
+				"Verify your domain in the Resend dashboard: https://resend.com/docs/dashboard/domains/introduction",
+			);
+			process.exit(1);
+		}
+
+		console.log("Using Resend API (HTTPS; works from GitHub Actions without corporate SMTP).");
+
+		for (const subscriber of config.subscribers) {
+			try {
+				await sendViaResend(
+					RESEND_API_KEY,
+					from,
+					subscriber.email,
+					subject,
+					htmlBody,
+					textBody,
+				);
+				console.log(`✓ Sent to ${subscriber.email}`);
+				successCount++;
+			} catch (err) {
+				console.error(`✗ Failed to send to ${subscriber.email}:`, err);
+				failCount++;
+			}
+		}
+	} else {
+		if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
+			console.error(
+				"Set either RESEND_API_KEY + RESEND_FROM (recommended for CI), or SMTP_HOST + SMTP_USER + SMTP_PASS.",
+			);
+			process.exit(1);
+		}
+
+		const transporter = createTransport({
+			host: SMTP_HOST,
+			port: Number(SMTP_PORT ?? "587"),
+			secure: Number(SMTP_PORT ?? "587") === 465,
+			auth: { user: SMTP_USER, pass: SMTP_PASS },
+			connectionTimeout: 25_000,
+			greetingTimeout: 25_000,
+			socketTimeout: 25_000,
+		});
+
+		for (const subscriber of config.subscribers) {
+			try {
+				await transporter.sendMail({
+					from: `"${config.newsletter.fromName}" <${SMTP_USER}>`,
+					to: subscriber.email,
+					subject,
+					text: textBody,
+					html: htmlBody,
+				});
+				console.log(`✓ Sent to ${subscriber.email}`);
+				successCount++;
+			} catch (err) {
+				console.error(`✗ Failed to send to ${subscriber.email}:`, err);
+				failCount++;
+			}
 		}
 	}
 
