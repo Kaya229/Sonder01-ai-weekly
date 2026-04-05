@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from prompts import NEWS_SEARCH_PROMPT, SYSTEM_PROMPT
+from week_calendar import WeekInfo
 
 
-def build_prompt(week_info: dict) -> str:
+def build_prompt(week_info: WeekInfo) -> str:
     return NEWS_SEARCH_PROMPT.format(
         date_range=week_info["date_range"],
         current_week=week_info["current_week"],
@@ -19,7 +20,7 @@ def build_prompt(week_info: dict) -> str:
     )
 
 
-def build_system_instruction(week_info: dict) -> str:
+def build_system_instruction(week_info: WeekInfo) -> str:
     anchor = (
         f"\n\n【現在日時アンカー（JST）】\n"
         f"- 今日は {week_info['today_jst_iso']} です。\n"

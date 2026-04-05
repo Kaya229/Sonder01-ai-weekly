@@ -9,6 +9,7 @@ from datetime import date, datetime
 from env_config import MIN_WEEK_ARTICLES, VERIFY_ARTICLE_URLS
 from link_utils import normalize_http_url, url_is_reachable
 from news_sources import is_allowed_source_url
+from week_calendar import WeekInfo
 
 _PATH_YEAR_PATTERNS = (
     r"techcrunch\.com/(\d{4})/",
@@ -40,7 +41,7 @@ def obvious_path_year_in_url(url: str) -> int | None:
     return None
 
 
-def filter_and_validate_articles(articles: list, week_info: dict) -> list:
+def filter_and_validate_articles(articles: list, week_info: WeekInfo) -> list:
     """Allowlist, rolling date window, path-year sanity, optional HTTP GET check."""
     rolling_start = week_info["rolling_start"]
     rolling_end = week_info["rolling_end"]
