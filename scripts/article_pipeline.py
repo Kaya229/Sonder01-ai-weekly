@@ -6,7 +6,6 @@ Keeps generate.py as orchestration only; review.py imports MIN_WEEK_ARTICLES for
 
 from __future__ import annotations
 
-import json
 import re
 import sys
 from datetime import date, datetime
@@ -15,7 +14,19 @@ from urllib.request import Request, urlopen
 
 from env_config import MIN_WEEK_ARTICLES, VERIFY_ARTICLE_URLS
 from link_utils import normalize_http_url, url_is_reachable
+from model_json import parse_model_week_json
 from news_sources import is_allowed_source_url
+
+# Re-export for callers that import from article_pipeline
+__all__ = [
+    "MIN_WEEK_ARTICLES",
+    "VERIFY_ARTICLE_URLS",
+    "fetch_og_image",
+    "filter_and_validate_articles",
+    "obvious_path_year_in_url",
+    "parse_model_week_json",
+    "parse_published_date",
+]
 
 _PATH_YEAR_PATTERNS = (
     r"techcrunch\.com/(\d{4})/",
@@ -33,47 +44,6 @@ _OG_IMAGE_RES = (
         re.IGNORECASE,
     ),
 )
-
-
-def _die_json_parse(text: str) -> None:
-    print("ERROR: Could not parse JSON from model response.", file=sys.stderr)
-    print("Raw response content:", file=sys.stderr)
-    print(text, file=sys.stderr)
-    sys.exit(1)
-
-
-def strip_markdown_fence(text: str) -> str:
-    t = text.strip()
-    if not t.startswith("```"):
-        return t
-    lines = t.split("\n")[1:]
-    if lines and lines[-1].strip() == "```":
-        lines = lines[:-1]
-    return "\n".join(lines).strip()
-
-
-def parse_model_week_json(text: str) -> dict:
-    """Parse week payload from Gemini output; tolerate fences and leading prose."""
-    t = strip_markdown_fence(text)
-    try:
-        obj = json.loads(t)
-        if isinstance(obj, dict) and ("articles" in obj or "hero_title" in obj):
-            return obj
-    except json.JSONDecodeError:
-        pass
-
-    start = t.find("{")
-    if start < 0:
-        _die_json_parse(t)
-
-    try:
-        obj, _ = json.JSONDecoder().raw_decode(t, start)
-    except json.JSONDecodeError:
-        _die_json_parse(t)
-
-    if not isinstance(obj, dict) or ("articles" not in obj and "hero_title" not in obj):
-        _die_json_parse(t)
-    return obj
 
 
 def parse_published_date(raw) -> date | None:
