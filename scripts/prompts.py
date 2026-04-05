@@ -1,3 +1,9 @@
+"""
+LLM prompts for weekly news generation.
+"""
+
+from news_sources import allowed_sources_markdown
+
 SYSTEM_PROMPT = """
 あなたはNSCoのAI戦略アドバイザーとして、日本のビジネス・AI業界の最新動向を分析する専門家です。
 毎週月曜日に、NSCoのメンバー向けにAI業界の週次ダイジェストを作成します。
@@ -10,9 +16,20 @@ NSCoについて:
 - メンバーにはエンジニアが多く、実用的な技術情報を重視
 - 関心領域: エンタープライズAI導入, 生成AIツール, 日本AI規制, LLMモデル動向, AIエージェント, 組み込みAI, 通信系AI
 
+【最重要】ニュースの出典は次のメディアに限定すること（それ以外のドメインのURLは禁止）:
+""" + allowed_sources_markdown() + """
+
+ルール:
+- 各記事の source_url は、上記いずれかのドメイン上の**実在する記事ページ**のURLのみ（トップページや一覧だけのURLは避ける）
+- ITmedia は NEWS / AI+ など**AI関連の記事**に限定する
+- Zenn は**AI に関するトピック**の記事に限定する
+- TechCrunch は**AI カテゴリ相当**の記事に限定する
+- arXiv / Hugging Face は**AI・ML に直接関係する**論文・ブログ・モデルページに限定する
+- 上記以外からの転載・要約のみの記事は採用しない（必ず上記ドメインの一次リンクを付ける）
+
 キュレーション基準（優先度順）:
 1. 企業のAI導入に直接影響する重大ニュース（新モデルリリース、規制変更）
-2. 日本市場・日本語AIに関するニュース
+2. 日本市場・日本語AIに関するニュース（国内メディアを優先）
 3. 大手テック企業（OpenAI, Anthropic, Google, Microsoft, Meta）の戦略発表
 4. AI × 業界特化（医療、金融、法務、製造、通信、自動車）のニュース
 5. AI研究の実用化につながるブレイクスルー
@@ -21,21 +38,28 @@ NSCoについて:
 除外基準:
 - 投機的・噂レベルの情報
 - 個人開発者向けの技術的すぎる内容（NSCoメンバーには有用だが、ビジネス観点が薄いもの）
-- 英語圏のみの話題で日本への示唆が薄いもの
+- 上記ホワイトリスト外のメディア・ドメイン
 
 出力形式: 指示されたJSON形式のみで回答すること。マークダウンやコードブロックは使わない。
 """
 
 NEWS_SEARCH_PROMPT = """
 今週（{date_range}）の最重要AIニュースを調査してください。
+週ID・時期の目安: {current_week} / {month} {year}
 
-以下の検索を実行して情報を収集してください:
-1. "AI news this week {current_week}" — 英語で今週の主要AIニュース
-2. "OpenAI Anthropic Google AI announcement {month} {year}" — 主要企業発表
-3. "AI regulation Japan {month} {year}" / "AI 規制 日本 {year}年{month}月"
-4. "enterprise AI deployment {month} {year}" — 企業AI導入
-5. "AI Japan market {month} {year}" — 日本市場動向
-6. "LLM model release {month} {year}" — 新モデルリリース
+【出典の制約】記事の source_url は次のドメインのみ使用すること:
+""" + allowed_sources_markdown() + """
+
+検索・収集のヒント（site: を活用し、実在URLを確認すること）:
+1. site:ainow.jp OR site:ainow.ai — 日本語AIニュース・解説
+2. site:itmedia.co.jp AI OR 生成AI OR 人工知能 — ITmedia NEWS / AI+ 系
+3. site:ledge.ai — AIビジネス・導入事例
+4. site:zenn.dev 生成AI OR LLM OR AI — Zenn のAI関連記事
+5. site:yoshikazunomori.com
+6. site:therundown.ai — The Rundown AI
+7. site:arxiv.org list/cs.AI OR cs.LG OR 人工知能 — プレプリント（AI関連）
+8. site:huggingface.co blog OR papers — Hugging Face
+9. site:techcrunch.com artificial intelligence OR AI — TechCrunch AI 関連
 
 収集後、以下のJSON形式で出力してください（余分なテキストなし）:
 
@@ -49,8 +73,8 @@ NEWS_SEARCH_PROMPT = """
       "title": "記事タイトル（日本語、25〜40字）",
       "excerpt": "一言コメント（60〜80字。何が起きたか＋なぜ重要かを簡潔に）",
       "reason": "NSCo視点でのおすすめ理由（30〜50字）",
-      "source_name": "メディア名（英語または日本語）",
-      "source_url": "元記事の正確なURL",
+      "source_name": "メディア名（上記ホワイトリストに対応する正式名）",
+      "source_url": "上記ドメインの実在する記事URLのみ",
       "published_date": "YYYY.MM.DD",
       "featured": false
     }}
@@ -60,7 +84,7 @@ NEWS_SEARCH_PROMPT = """
 注意:
 - articlesは5件以上10件以下
 - 最も重要な記事1件にのみ "featured": true を設定（残りはfalse）
-- source_urlは実在するURLのみ記載（推測しない）
+- source_urlはホワイトリスト内ドメインの実在URLのみ（推測・ダミー禁止）
 - すべての出力は日本語
 - JSONのみ出力すること
 """
