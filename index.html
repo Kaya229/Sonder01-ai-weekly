@@ -31,11 +31,11 @@
   <section class="hero" id="digest">
     <div class="container">
       <div class="hero-meta">
-        <span class="week-tag">2025年4月第1週（4/1〜4/6）</span>
+        <span class="week-tag">2026年4月第1週（3/30〜4/5）</span>
         <span class="update-badge">毎週月曜更新</span>
       </div>
-      <h1 class="hero-title">GPT-5登場・Gemini 2.5 Pro公開・EU AI法施行準備が本格化</h1>
-      <p class="hero-summary">今週のAI業界は複数の大型リリースと規制動向が重なった重要な週となりました。OpenAIがGPT-5を正式発表し、マルチモーダル性能とコーディング能力が前世代比で大幅に向上。企業向けAPIは即日提供が開始され、早期導入を検討していた企業にとっては待望のアップデートです。同時にGoogleがGemini 2.5 Proを一般公開し、SWE-benchでのコーディング性能で最高スコアを記録しました。規制面では、EU AI法の高リスクAI届出義務に関する詳細ガイダンスが公表され、人事・与信・医療系AIを利用する企業は2025年8月までの対応が必要です。NSCo視点では、今週のリリース競争は「モデル選定の見直し」タイミングを示しています。クライアントへのAI提案においてGPT-5とGemini 2.5の使い分け基準を早急に整理することを推奨します。</p>
+      <h1 class="hero-title">AIコードが世界に流出：AnthropicのClaude Code50万行漏洩とOpenAI 1220億ドル調達が示す業界の臨界点</h1>
+      <p class="hero-summary">3月末から4月初旬にかけ、AI業界は複数の歴史的事象が同時に進行する「臨界点」を迎えた。最大の衝撃は3月31日に発覚したAnthropicのClaude Code全ソースコード（約50万行）のnpmレジストリへの誤公開だ。同時期にnpmのaxiosパッケージへのサプライチェーン攻撃も発生しており、安全第一を標榜するAIラボのオペレーショナルセキュリティが試された。一方でOpenAIは1220億ドルの資金調達（評価額8520億ドル）を完了し、Q1 2026のグローバルVC投資総額は前四半期比2.5倍の2970億ドルに達した。モデル面では3月中にGPT-5.4・Gemini 3.1・Grok 4.20が相次いでリリースされ、Google Gemma 4はApache 2.0ライセンスで公開という重要転換を果たした。エージェントインフラの標準であるMCPは9700万インストールを突破し、事実上の業界インフラとして確立された。日本市場では政府がAI・量子・ドローンを重点投資対象に指定、IDCは国内AIインフラ市場が2026年に55億ドル超を見込むと発表した。NSCoとしては、Gemma 4のApache 2.0化はカーエレクトロニクス・組み込み系への商用展開障壁を下げる直接の好材料であり、MCPの標準化加速はクラウド/AIサービス開発における設計指針の見直しを迫るシグナルとして即座に注目すべきだ。</p>
     </div>
   </section>
 
@@ -71,169 +71,237 @@
 
       <div class="articles-grid" id="articles-grid">
    <a class="article-card featured"
-      data-category="モデルリリース"
-      href="https://openai.com/blog"
+      data-category="企業・投資"
+      href="https://agenticaihype.substack.com/p/anthropics-500k-line-code-leak-google"
       target="_blank"
       rel="noopener">
-     <div class="card-image-wrap" data-cat="モデルリリース">
-       <img class="card-image" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&amp;h=450&amp;fit=crop" alt="OpenAI、GPT-5を正式発表 — 推論・コーディング性能が前世代比40%向上" loading="lazy">
-       <div class="card-image-overlay"></div>
-       <span class="card-image-category">モデルリリース</span>
+     <div class="card-image-wrap no-image" data-cat="企業・投資">
+       <span class="card-image-icon">AI</span>
+       <span class="card-image-category">企業・投資</span>
      </div>
      <div class="card-body">
        <div class="card-meta">
-         <span class="card-category">モデルリリース</span>
-         <span class="card-date">2025.04.01</span>
+         <span class="card-category">企業・投資</span>
+         <span class="card-date">2026.04.03</span>
        </div>
-       <h3 class="card-title">OpenAI、GPT-5を正式発表 — 推論・コーディング性能が前世代比40%向上</h3>
-       <p class="card-excerpt">GPT-5はマルチモーダル対応を強化し、長文コンテキスト処理でも大幅改善。Enterprise向けAPIは即時提供開始。NSCoのAI導入提案に直接活用できる情報を含む。</p>
-       <p class="card-reason">クライアントへのモデル推薦基準の見直しが必要</p>
+       <h3 class="card-title">AnthropicのClaude Codeソース50万行がnpmに誤公開、同日サプライチェーン攻撃も発生</h3>
+       <p class="card-excerpt">3月31日、Anthropicがデバッグファイルの設定ミスによりClaude Codeの全ソースコード約50万行をnpmに公開。同時間帯にaxiosパッケージへのRATを含む攻撃も発生し、AIラボのセキュリティ体制に重大な疑念が生じた。</p>
+       <p class="card-reason">AIコーディング基盤の安全性は組み込み系・通信系開発でも直接リスク。サプライチェーン攻撃の実態把握が急務。</p>
        <div class="card-footer">
-         <span class="card-source">OpenAI Blog</span>
+         <span class="card-source">Agentic AI Hype (Substack)</span>
          <span class="card-link">記事を読む →</span>
        </div>
      </div>
    </a>
    <a class="article-card"
       data-category="モデルリリース"
-      href="https://blog.google"
+      href="https://agenticaihype.substack.com/p/anthropics-500k-line-code-leak-google"
       target="_blank"
       rel="noopener">
-     <div class="card-image-wrap" data-cat="モデルリリース">
-       <img class="card-image" src="https://images.unsplash.com/photo-1655720828018-edd2daec9349?w=800&amp;h=450&amp;fit=crop" alt="Gemini 2.5 Pro一般公開 — コーディングベンチマークでSoTA達成" loading="lazy">
-       <div class="card-image-overlay"></div>
+     <div class="card-image-wrap no-image" data-cat="モデルリリース">
+       <span class="card-image-icon">AI</span>
        <span class="card-image-category">モデルリリース</span>
      </div>
      <div class="card-body">
        <div class="card-meta">
          <span class="card-category">モデルリリース</span>
-         <span class="card-date">2025.03.31</span>
+         <span class="card-date">2026.04.03</span>
        </div>
-       <h3 class="card-title">Gemini 2.5 Pro一般公開 — コーディングベンチマークでSoTA達成</h3>
-       <p class="card-excerpt">Google DeepMindが最新モデルをAPI経由で公開。SWE-benchでの性能が際立ち、エンタープライズ向けコード生成で注目が集まっている。</p>
-       <p class="card-reason">GPT-5との比較評価がAI提案に直結</p>
+       <h3 class="card-title">Google、Gemma 4をApache 2.0ライセンスで公開——商用利用の障壁が消滅</h3>
+       <p class="card-excerpt">4月2日、GoogleがGemma 4ファミリーをApache 2.0で公開。これまでのカスタムライセンスによる商用利用への懸念を払拭し、エンタープライズ展開が一気に加速する見通し。ラズベリーパイでも動作する軽量性も特徴。</p>
+       <p class="card-reason">組み込み・エッジAI用途でのオープンモデル採用を検討するNSCoにとって、ライセンス転換は即刻PoC開始を正当化する。</p>
        <div class="card-footer">
-         <span class="card-source">Google Blog</span>
-         <span class="card-link">記事を読む →</span>
-       </div>
-     </div>
-   </a>
-   <a class="article-card"
-      data-category="規制・ガバナンス"
-      href="https://digital-strategy.ec.europa.eu"
-      target="_blank"
-      rel="noopener">
-     <div class="card-image-wrap" data-cat="規制・ガバナンス">
-       <img class="card-image" src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&amp;h=450&amp;fit=crop" alt="EU AI法：高リスクAI届出義務の詳細ガイダンスを公表" loading="lazy">
-       <div class="card-image-overlay"></div>
-       <span class="card-image-category">規制・ガバナンス</span>
-     </div>
-     <div class="card-body">
-       <div class="card-meta">
-         <span class="card-category">規制・ガバナンス</span>
-         <span class="card-date">2025.03.29</span>
-       </div>
-       <h3 class="card-title">EU AI法：高リスクAI届出義務の詳細ガイダンスを公表</h3>
-       <p class="card-excerpt">欧州AI委員会が2025年8月施行分の届出フォーマットと判定基準を更新。人事・与信・医療系AI利用企業は対応が急務。</p>
-       <p class="card-reason">日系グローバル企業クライアントに即共有すべき内容</p>
-       <div class="card-footer">
-         <span class="card-source">EU Commission</span>
-         <span class="card-link">記事を読む →</span>
-       </div>
-     </div>
-   </a>
-   <a class="article-card"
-      data-category="ツール・製品"
-      href="https://www.anthropic.com"
-      target="_blank"
-      rel="noopener">
-     <div class="card-image-wrap" data-cat="ツール・製品">
-       <img class="card-image" src="https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=800&amp;h=450&amp;fit=crop" alt="Anthropic、Claude Codeをエンタープライズ向けに正式GA" loading="lazy">
-       <div class="card-image-overlay"></div>
-       <span class="card-image-category">ツール・製品</span>
-     </div>
-     <div class="card-body">
-       <div class="card-meta">
-         <span class="card-category">ツール・製品</span>
-         <span class="card-date">2025.04.02</span>
-       </div>
-       <h3 class="card-title">Anthropic、Claude Codeをエンタープライズ向けに正式GA</h3>
-       <p class="card-excerpt">Claude Codeが一般提供開始。コードベースとの統合機能が強化され、大企業の開発効率改善ユースケースへの展開が加速。</p>
-       <p class="card-reason">開発部門を持つクライアントへの提案材料として有用</p>
-       <div class="card-footer">
-         <span class="card-source">Anthropic</span>
-         <span class="card-link">記事を読む →</span>
-       </div>
-     </div>
-   </a>
-   <a class="article-card"
-      data-category="日本市場"
-      href="https://www.meti.go.jp"
-      target="_blank"
-      rel="noopener">
-     <div class="card-image-wrap" data-cat="日本市場">
-       <img class="card-image" src="https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?w=800&amp;h=450&amp;fit=crop" alt="経済産業省、生成AI活用ガイドライン第3版を公開" loading="lazy">
-       <div class="card-image-overlay"></div>
-       <span class="card-image-category">日本市場</span>
-     </div>
-     <div class="card-body">
-       <div class="card-meta">
-         <span class="card-category">日本市場</span>
-         <span class="card-date">2025.04.01</span>
-       </div>
-       <h3 class="card-title">経済産業省、生成AI活用ガイドライン第3版を公開</h3>
-       <p class="card-excerpt">企業内AI利用のリスク管理・情報漏洩防止・著作権対応に関して実務レベルの指針を追記。国内企業のAI推進部門は必読。</p>
-       <p class="card-reason">日本クライアントのAIガバナンス整備支援に直接活用</p>
-       <div class="card-footer">
-         <span class="card-source">経済産業省</span>
+         <span class="card-source">Agentic AI Hype (Substack)</span>
          <span class="card-link">記事を読む →</span>
        </div>
      </div>
    </a>
    <a class="article-card"
       data-category="企業・投資"
-      href="https://www.bloomberg.com"
+      href="https://www.theneuron.ai/explainer-articles/around-the-horn-digest-everything-that-happened-in-ai-today-thursday-april-2-2026-/"
+      target="_blank"
+      rel="noopener">
+     <div class="card-image-wrap no-image" data-cat="企業・投資">
+       <span class="card-image-icon">AI</span>
+       <span class="card-image-category">企業・投資</span>
+     </div>
+     <div class="card-body">
+       <div class="card-meta">
+         <span class="card-category">企業・投資</span>
+         <span class="card-date">2026.04.02</span>
+       </div>
+       <h3 class="card-title">OpenAI、評価額8520億ドルで1220億ドル調達完了——Q1 VC投資は2970億ドルに</h3>
+       <p class="card-excerpt">OpenAIが評価額8520億ドルで史上最大の1220億ドル調達を完了。Q1 2026のグローバルVC投資総額は2970億ドルと前四半期比2.5倍に膨張し、OpenAI自体の年間収益換算額は250億ドルを突破。IPOへの動きも加速している。</p>
+       <p class="card-reason">AI市場への資本集中がモデルAPI価格・競争地図を急速に塗り替えており、調達戦略・パートナー選定に直接影響する。</p>
+       <div class="card-footer">
+         <span class="card-source">The Neuron</span>
+         <span class="card-link">記事を読む →</span>
+       </div>
+     </div>
+   </a>
+   <a class="article-card"
+      data-category="ツール・製品"
+      href="https://www.crescendo.ai/news/latest-ai-news-and-updates"
+      target="_blank"
+      rel="noopener">
+     <div class="card-image-wrap" data-cat="ツール・製品">
+       <img class="card-image" src="https://cdn.prod.website-files.com/67166bf779ba8852260f7d1f/694a731a76c9d6876ddf8a8f_latest-ai-news-and-updates.png" alt="MCP、9700万インストール突破——AIエージェントの「共通言語」として定着" loading="lazy">
+       <div class="card-image-overlay"></div>
+       <span class="card-image-category">ツール・製品</span>
+     </div>
+     <div class="card-body">
+       <div class="card-meta">
+         <span class="card-category">ツール・製品</span>
+         <span class="card-date">2026.04.02</span>
+       </div>
+       <h3 class="card-title">MCP、9700万インストール突破——AIエージェントの「共通言語」として定着</h3>
+       <p class="card-excerpt">AnthropicのModel Context Protocolが3月に9700万インストールを突破し、主要AIプロバイダー全社がMCP対応ツールを出荷。エージェントが外部ツール・API・データソースに接続するデファクト標準として確立した。</p>
+       <p class="card-reason">クラウド/AIサービス開発においてMCPへの対応は設計必須要件になりつつあり、NSCoのアーキテクチャ方針に即刻影響する。</p>
+       <div class="card-footer">
+         <span class="card-source">Crescendo AI News</span>
+         <span class="card-link">記事を読む →</span>
+       </div>
+     </div>
+   </a>
+   <a class="article-card"
+      data-category="モデルリリース"
+      href="https://blog.mean.ceo/new-ai-model-releases-news-april-2026/"
+      target="_blank"
+      rel="noopener">
+     <div class="card-image-wrap" data-cat="モデルリリース">
+       <img class="card-image" src="https://blog.mean.ceo/wp-content/uploads/2025/12/mean-ceo-female-entrepreneurs-news.webp" alt="3月に前例なき4大モデル競合リリース——GPT-5.4・Gemini 3.1・Grok 4.20・Mistral Small 4" loading="lazy">
+       <div class="card-image-overlay"></div>
+       <span class="card-image-category">モデルリリース</span>
+     </div>
+     <div class="card-body">
+       <div class="card-meta">
+         <span class="card-category">モデルリリース</span>
+         <span class="card-date">2026.04.01</span>
+       </div>
+       <h3 class="card-title">3月に前例なき4大モデル競合リリース——GPT-5.4・Gemini 3.1・Grok 4.20・Mistral Small 4</h3>
+       <p class="card-excerpt">3月5〜22日の23日間でGPT-5.4・Gemini 3.1 Ultra・Grok 4.20・Mistral Small 4が相次いで公開。ラボ間の能力格差は数カ月から数週間に圧縮され、モデル選定の更新サイクルが企業の意思決定速度を超え始めている。</p>
+       <p class="card-reason">エンタープライズAPI選定の再評価タイミング。特にGemini 3.1の推論ベンチ首位とGPT-5.4のコンピューター操作性能はNSCoのツール選定に直結。</p>
+       <div class="card-footer">
+         <span class="card-source">blog.mean.ceo</span>
+         <span class="card-link">記事を読む →</span>
+       </div>
+     </div>
+   </a>
+   <a class="article-card"
+      data-category="ツール・製品"
+      href="https://www.marketingprofs.com/opinions/2026/54505/ai-update-april-3-2026-ai-news-and-views-from-the-past-week"
+      target="_blank"
+      rel="noopener">
+     <div class="card-image-wrap" data-cat="ツール・製品">
+       <img class="card-image" src="https://i.marketingprofs.com/assets/images/articles/lg/MP-AI-Update-lg.jpg" alt="Microsoft Copilot、マルチモデル並列評価機能「Critique」と「Model Council」を導入" loading="lazy">
+       <div class="card-image-overlay"></div>
+       <span class="card-image-category">ツール・製品</span>
+     </div>
+     <div class="card-body">
+       <div class="card-meta">
+         <span class="card-category">ツール・製品</span>
+         <span class="card-date">2026.04.03</span>
+       </div>
+       <h3 class="card-title">Microsoft Copilot、マルチモデル並列評価機能「Critique」と「Model Council」を導入</h3>
+       <p class="card-excerpt">MicrosoftがCopilotにGPTとClaudeを並列稼働させる「Critique」機能と比較検証「Model Council」を追加。複数モデルの協調により出力品質向上とハルシネーション低減を目指す。エージェント自動化ツール「Cowork」も拡充。</p>
+       <p class="card-reason">エンタープライズAI基盤としてMicrosoft製品を利用するNSCoにとって、マルチモデルオーケストレーションは実装選択肢に直結する。</p>
+       <div class="card-footer">
+         <span class="card-source">MarketingProfs</span>
+         <span class="card-link">記事を読む →</span>
+       </div>
+     </div>
+   </a>
+   <a class="article-card"
+      data-category="企業・投資"
+      href="https://insights.reinventing.ai/articles/openclaw-enterprise-adoption-march-2026-03-16"
       target="_blank"
       rel="noopener">
      <div class="card-image-wrap" data-cat="企業・投資">
-       <img class="card-image" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&amp;h=450&amp;fit=crop" alt="Microsoft、AI部門に年間800億ドル投資計画を発表" loading="lazy">
+       <img class="card-image" src="https://insights.reinventing.ai/articles/openclaw-enterprise-adoption-march-2026-03-16/featured-image.png" alt="エージェントAI市場、Global 2000企業の72%が本番稼働移行——9億140億ドル規模へ" loading="lazy">
        <div class="card-image-overlay"></div>
        <span class="card-image-category">企業・投資</span>
      </div>
      <div class="card-body">
        <div class="card-meta">
          <span class="card-category">企業・投資</span>
-         <span class="card-date">2025.04.03</span>
+         <span class="card-date">2026.03.16</span>
        </div>
-       <h3 class="card-title">Microsoft、AI部門に年間800億ドル投資計画を発表</h3>
-       <p class="card-excerpt">Azureインフラ拡充とCopilot製品群の強化に重点投資。エンタープライズAI市場の覇権争いが激化している。</p>
-       <p class="card-reason">Azure利用クライアントへのAI戦略提案に影響</p>
+       <h3 class="card-title">エージェントAI市場、Global 2000企業の72%が本番稼働移行——9億140億ドル規模へ</h3>
+       <p class="card-excerpt">2026年3月時点でGlobal 2000企業の72%がAIエージェントを実験段階から本番運用へ移行したことが判明。エージェントAI市場は2026年の約91億ドルから2034年に1390億ドルへ拡大する見通し（CAGR 40.5%）。</p>
+       <p class="card-reason">製造・通信・クラウド分野でのエージェント需要急増はNSCoのソリューション提供領域と直接重なる成長機会を示す。</p>
        <div class="card-footer">
-         <span class="card-source">Bloomberg</span>
+         <span class="card-source">Reinventing.AI</span>
          <span class="card-link">記事を読む →</span>
        </div>
      </div>
    </a>
    <a class="article-card"
-      data-category="研究・技術"
-      href="https://ai.meta.com"
+      data-category="日本市場"
+      href="https://www.idc.com/resource-center/blog/7x-growth-in-just-three-years-japans-ai-infrastructure-will-surge-past-5-5-billion-in-2026-idc-reveals/"
       target="_blank"
       rel="noopener">
-     <div class="card-image-wrap" data-cat="研究・技術">
-       <img class="card-image" src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&amp;h=450&amp;fit=crop" alt="Meta、Llama 4を公開 — オープンソースLLMの新基準" loading="lazy">
+     <div class="card-image-wrap" data-cat="日本市場">
+       <img class="card-image" src="https://www.idc.com/wp-content/uploads/2025/12/1.-Connected-Ecosystems-and-the-Need-for-Greater-Partner-Intelligence-uai-885x442-1.png" alt="IDC：日本のAIインフラ市場、2026年に55億ドル超へ——3年で7倍に膨張" loading="lazy">
        <div class="card-image-overlay"></div>
-       <span class="card-image-category">研究・技術</span>
+       <span class="card-image-category">日本市場</span>
      </div>
      <div class="card-body">
        <div class="card-meta">
-         <span class="card-category">研究・技術</span>
-         <span class="card-date">2025.04.04</span>
+         <span class="card-category">日本市場</span>
+         <span class="card-date">2026.03.01</span>
        </div>
-       <h3 class="card-title">Meta、Llama 4を公開 — オープンソースLLMの新基準</h3>
-       <p class="card-excerpt">Llama 4はMoEアーキテクチャを採用し、効率性と性能を両立。オンプレミスAI導入を検討する企業にとって有力な選択肢に。</p>
-       <p class="card-reason">セキュリティ要件の厳しいクライアントへの提案に有用</p>
+       <h3 class="card-title">IDC：日本のAIインフラ市場、2026年に55億ドル超へ——3年で7倍に膨張</h3>
+       <p class="card-excerpt">IDCの最新分析によると、日本のAIインフラ市場は2026年に55億ドル超（前年比18%増）に達する見込み。2022〜2025年で7倍に成長しており、2028年にはAIインフラ支出がAI以外の支出を上回る歴史的転換点を迎えると予測。</p>
+       <p class="card-reason">国内AIインフラ需要の急拡大はNSCoのクラウド・サーバー事業領域への直接の商機。政府調達ルールの変化にも要注目。</p>
        <div class="card-footer">
-         <span class="card-source">Meta AI</span>
+         <span class="card-source">IDC Blog</span>
+         <span class="card-link">記事を読む →</span>
+       </div>
+     </div>
+   </a>
+   <a class="article-card"
+      data-category="日本市場"
+      href="https://www.japantimes.co.jp/business/2026/03/10/japan-investment-targets-ai-quantum-drones/"
+      target="_blank"
+      rel="noopener">
+     <div class="card-image-wrap no-image" data-cat="日本市場">
+       <span class="card-image-icon">AI</span>
+       <span class="card-image-category">日本市場</span>
+     </div>
+     <div class="card-body">
+       <div class="card-meta">
+         <span class="card-category">日本市場</span>
+         <span class="card-date">2026.03.10</span>
+       </div>
+       <h3 class="card-title">日本政府、フィジカルAI・量子コンピューティングを61品目の重点投資対象に指定</h3>
+       <p class="card-excerpt">高市首相の経済戦略に基づき、日本政府がフィジカルAIシステム・量子コンピューティング・海洋ドローンなど61品目を重点支援対象に選定。経済安保と輸出競争力を軸とした公的資金投入ロードマップが夏までに提示予定。</p>
+       <p class="card-reason">フィジカルAIと組み込みシステムへの政府重点支援は、NSCoのカーエレクトロニクス・IoT事業に直接追い風となる政策シグナル。</p>
+       <div class="card-footer">
+         <span class="card-source">The Japan Times</span>
+         <span class="card-link">記事を読む →</span>
+       </div>
+     </div>
+   </a>
+   <a class="article-card"
+      data-category="規制・ガバナンス"
+      href="https://mailmate.jp/blog/japan-ai-regulation-news"
+      target="_blank"
+      rel="noopener">
+     <div class="card-image-wrap" data-cat="規制・ガバナンス">
+       <img class="card-image" src="https://images.ctfassets.net/rrofptqvevic/2oz5MUDHNwK349MYJzj8ym/9d20f7331554f1d4e0b6f4a699366600/MM_1200_x_600__6_.webp" alt="日本のAI安全機関、スタッフを約200名に拡充——技術標準策定を本格化" loading="lazy">
+       <div class="card-image-overlay"></div>
+       <span class="card-image-category">規制・ガバナンス</span>
+     </div>
+     <div class="card-body">
+       <div class="card-meta">
+         <span class="card-category">規制・ガバナンス</span>
+         <span class="card-date">2026.03.28</span>
+       </div>
+       <h3 class="card-title">日本のAI安全機関、スタッフを約200名に拡充——技術標準策定を本格化</h3>
+       <p class="card-excerpt">日本AI安全機関（AISI）がスタッフを約200名規模に拡充し、先進AIシステムの技術標準策定を本格化。当初は法的義務は伴わないが、日本市場での「信頼できるAI」の定義を形成し、企業購買判断に影響を与える見通し。</p>
+       <p class="card-reason">日本公共・民間向けAIサービス開発において、J-AISI基準への早期準拠がNSCoの競争優位と政府調達参入条件になり得る。</p>
+       <div class="card-footer">
+         <span class="card-source">MailMate</span>
          <span class="card-link">記事を読む →</span>
        </div>
      </div>
@@ -246,7 +314,68 @@
     <div class="container">
       <h2 class="section-heading">週別アーカイブ</h2>
       <div class="archive-list" id="archive-list">
-        <p style="color: var(--color-text-muted); padding: 40px 0; text-align: center;">アーカイブはまだありません。</p>
+    <div class="archive-item">
+      <div class="archive-trigger">
+        <div class="archive-trigger-left">
+          <span class="archive-week-label">2025年4月第1週（4/1〜4/6）</span>
+          <span class="archive-article-count">7件</span>
+        </div>
+        <span class="archive-chevron">↓</span>
+      </div>
+      <div class="archive-body">
+        <div class="archive-body-inner">
+        <a class="archive-article-link" href="https://openai.com/blog" target="_blank" rel="noopener">
+          <div class="archive-link-info">
+            <span class="archive-link-cat">モデルリリース</span>
+            <span class="archive-link-text">OpenAI、GPT-5を正式発表 — 推論・コーディング性能が前世代比40%向上</span>
+          </div>
+          <span class="archive-link-arrow">→</span>
+        </a>
+        <a class="archive-article-link" href="https://blog.google" target="_blank" rel="noopener">
+          <div class="archive-link-info">
+            <span class="archive-link-cat">モデルリリース</span>
+            <span class="archive-link-text">Gemini 2.5 Pro一般公開 — コーディングベンチマークでSoTA達成</span>
+          </div>
+          <span class="archive-link-arrow">→</span>
+        </a>
+        <a class="archive-article-link" href="https://digital-strategy.ec.europa.eu" target="_blank" rel="noopener">
+          <div class="archive-link-info">
+            <span class="archive-link-cat">規制・ガバナンス</span>
+            <span class="archive-link-text">EU AI法：高リスクAI届出義務の詳細ガイダンスを公表</span>
+          </div>
+          <span class="archive-link-arrow">→</span>
+        </a>
+        <a class="archive-article-link" href="https://www.anthropic.com" target="_blank" rel="noopener">
+          <div class="archive-link-info">
+            <span class="archive-link-cat">ツール・製品</span>
+            <span class="archive-link-text">Anthropic、Claude Codeをエンタープライズ向けに正式GA</span>
+          </div>
+          <span class="archive-link-arrow">→</span>
+        </a>
+        <a class="archive-article-link" href="https://www.meti.go.jp" target="_blank" rel="noopener">
+          <div class="archive-link-info">
+            <span class="archive-link-cat">日本市場</span>
+            <span class="archive-link-text">経済産業省、生成AI活用ガイドライン第3版を公開</span>
+          </div>
+          <span class="archive-link-arrow">→</span>
+        </a>
+        <a class="archive-article-link" href="https://www.bloomberg.com" target="_blank" rel="noopener">
+          <div class="archive-link-info">
+            <span class="archive-link-cat">企業・投資</span>
+            <span class="archive-link-text">Microsoft、AI部門に年間800億ドル投資計画を発表</span>
+          </div>
+          <span class="archive-link-arrow">→</span>
+        </a>
+        <a class="archive-article-link" href="https://ai.meta.com" target="_blank" rel="noopener">
+          <div class="archive-link-info">
+            <span class="archive-link-cat">研究・技術</span>
+            <span class="archive-link-text">Meta、Llama 4を公開 — オープンソースLLMの新基準</span>
+          </div>
+          <span class="archive-link-arrow">→</span>
+        </a>
+        </div>
+      </div>
+    </div>
       </div>
     </div>
   </section>

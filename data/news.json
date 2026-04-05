@@ -1,6 +1,131 @@
 {
   "weeks": [
     {
+      "id": "2026-W14",
+      "published_at": "2026-03-30T08:00:00+09:00",
+      "label": "2026年4月第1週（3/30〜4/5）",
+      "hero_title": "AIコードが世界に流出：AnthropicのClaude Code50万行漏洩とOpenAI 1220億ドル調達が示す業界の臨界点",
+      "summary": "3月末から4月初旬にかけ、AI業界は複数の歴史的事象が同時に進行する「臨界点」を迎えた。最大の衝撃は3月31日に発覚したAnthropicのClaude Code全ソースコード（約50万行）のnpmレジストリへの誤公開だ。同時期にnpmのaxiosパッケージへのサプライチェーン攻撃も発生しており、安全第一を標榜するAIラボのオペレーショナルセキュリティが試された。一方でOpenAIは1220億ドルの資金調達（評価額8520億ドル）を完了し、Q1 2026のグローバルVC投資総額は前四半期比2.5倍の2970億ドルに達した。モデル面では3月中にGPT-5.4・Gemini 3.1・Grok 4.20が相次いでリリースされ、Google Gemma 4はApache 2.0ライセンスで公開という重要転換を果たした。エージェントインフラの標準であるMCPは9700万インストールを突破し、事実上の業界インフラとして確立された。日本市場では政府がAI・量子・ドローンを重点投資対象に指定、IDCは国内AIインフラ市場が2026年に55億ドル超を見込むと発表した。NSCoとしては、Gemma 4のApache 2.0化はカーエレクトロニクス・組み込み系への商用展開障壁を下げる直接の好材料であり、MCPの標準化加速はクラウド/AIサービス開発における設計指針の見直しを迫るシグナルとして即座に注目すべきだ。",
+      "articles": [
+        {
+          "category": "企業・投資",
+          "title": "AnthropicのClaude Codeソース50万行がnpmに誤公開、同日サプライチェーン攻撃も発生",
+          "excerpt": "3月31日、Anthropicがデバッグファイルの設定ミスによりClaude Codeの全ソースコード約50万行をnpmに公開。同時間帯にaxiosパッケージへのRATを含む攻撃も発生し、AIラボのセキュリティ体制に重大な疑念が生じた。",
+          "reason": "AIコーディング基盤の安全性は組み込み系・通信系開発でも直接リスク。サプライチェーン攻撃の実態把握が急務。",
+          "source_name": "Agentic AI Hype (Substack)",
+          "source_url": "https://agenticaihype.substack.com/p/anthropics-500k-line-code-leak-google",
+          "published_date": "2026.04.03",
+          "featured": true,
+          "id": "2026-W14-001"
+        },
+        {
+          "category": "モデルリリース",
+          "title": "Google、Gemma 4をApache 2.0ライセンスで公開——商用利用の障壁が消滅",
+          "excerpt": "4月2日、GoogleがGemma 4ファミリーをApache 2.0で公開。これまでのカスタムライセンスによる商用利用への懸念を払拭し、エンタープライズ展開が一気に加速する見通し。ラズベリーパイでも動作する軽量性も特徴。",
+          "reason": "組み込み・エッジAI用途でのオープンモデル採用を検討するNSCoにとって、ライセンス転換は即刻PoC開始を正当化する。",
+          "source_name": "Agentic AI Hype (Substack)",
+          "source_url": "https://agenticaihype.substack.com/p/anthropics-500k-line-code-leak-google",
+          "published_date": "2026.04.03",
+          "featured": false,
+          "id": "2026-W14-002"
+        },
+        {
+          "category": "企業・投資",
+          "title": "OpenAI、評価額8520億ドルで1220億ドル調達完了——Q1 VC投資は2970億ドルに",
+          "excerpt": "OpenAIが評価額8520億ドルで史上最大の1220億ドル調達を完了。Q1 2026のグローバルVC投資総額は2970億ドルと前四半期比2.5倍に膨張し、OpenAI自体の年間収益換算額は250億ドルを突破。IPOへの動きも加速している。",
+          "reason": "AI市場への資本集中がモデルAPI価格・競争地図を急速に塗り替えており、調達戦略・パートナー選定に直接影響する。",
+          "source_name": "The Neuron",
+          "source_url": "https://www.theneuron.ai/explainer-articles/around-the-horn-digest-everything-that-happened-in-ai-today-thursday-april-2-2026-/",
+          "published_date": "2026.04.02",
+          "featured": false,
+          "id": "2026-W14-003"
+        },
+        {
+          "category": "ツール・製品",
+          "title": "MCP、9700万インストール突破——AIエージェントの「共通言語」として定着",
+          "excerpt": "AnthropicのModel Context Protocolが3月に9700万インストールを突破し、主要AIプロバイダー全社がMCP対応ツールを出荷。エージェントが外部ツール・API・データソースに接続するデファクト標準として確立した。",
+          "reason": "クラウド/AIサービス開発においてMCPへの対応は設計必須要件になりつつあり、NSCoのアーキテクチャ方針に即刻影響する。",
+          "source_name": "Crescendo AI News",
+          "source_url": "https://www.crescendo.ai/news/latest-ai-news-and-updates",
+          "published_date": "2026.04.02",
+          "featured": false,
+          "id": "2026-W14-004",
+          "image_url": "https://cdn.prod.website-files.com/67166bf779ba8852260f7d1f/694a731a76c9d6876ddf8a8f_latest-ai-news-and-updates.png"
+        },
+        {
+          "category": "モデルリリース",
+          "title": "3月に前例なき4大モデル競合リリース——GPT-5.4・Gemini 3.1・Grok 4.20・Mistral Small 4",
+          "excerpt": "3月5〜22日の23日間でGPT-5.4・Gemini 3.1 Ultra・Grok 4.20・Mistral Small 4が相次いで公開。ラボ間の能力格差は数カ月から数週間に圧縮され、モデル選定の更新サイクルが企業の意思決定速度を超え始めている。",
+          "reason": "エンタープライズAPI選定の再評価タイミング。特にGemini 3.1の推論ベンチ首位とGPT-5.4のコンピューター操作性能はNSCoのツール選定に直結。",
+          "source_name": "blog.mean.ceo",
+          "source_url": "https://blog.mean.ceo/new-ai-model-releases-news-april-2026/",
+          "published_date": "2026.04.01",
+          "featured": false,
+          "id": "2026-W14-005",
+          "image_url": "https://blog.mean.ceo/wp-content/uploads/2025/12/mean-ceo-female-entrepreneurs-news.webp"
+        },
+        {
+          "category": "ツール・製品",
+          "title": "Microsoft Copilot、マルチモデル並列評価機能「Critique」と「Model Council」を導入",
+          "excerpt": "MicrosoftがCopilotにGPTとClaudeを並列稼働させる「Critique」機能と比較検証「Model Council」を追加。複数モデルの協調により出力品質向上とハルシネーション低減を目指す。エージェント自動化ツール「Cowork」も拡充。",
+          "reason": "エンタープライズAI基盤としてMicrosoft製品を利用するNSCoにとって、マルチモデルオーケストレーションは実装選択肢に直結する。",
+          "source_name": "MarketingProfs",
+          "source_url": "https://www.marketingprofs.com/opinions/2026/54505/ai-update-april-3-2026-ai-news-and-views-from-the-past-week",
+          "published_date": "2026.04.03",
+          "featured": false,
+          "id": "2026-W14-006",
+          "image_url": "https://i.marketingprofs.com/assets/images/articles/lg/MP-AI-Update-lg.jpg"
+        },
+        {
+          "category": "企業・投資",
+          "title": "エージェントAI市場、Global 2000企業の72%が本番稼働移行——9億140億ドル規模へ",
+          "excerpt": "2026年3月時点でGlobal 2000企業の72%がAIエージェントを実験段階から本番運用へ移行したことが判明。エージェントAI市場は2026年の約91億ドルから2034年に1390億ドルへ拡大する見通し（CAGR 40.5%）。",
+          "reason": "製造・通信・クラウド分野でのエージェント需要急増はNSCoのソリューション提供領域と直接重なる成長機会を示す。",
+          "source_name": "Reinventing.AI",
+          "source_url": "https://insights.reinventing.ai/articles/openclaw-enterprise-adoption-march-2026-03-16",
+          "published_date": "2026.03.16",
+          "featured": false,
+          "id": "2026-W14-007",
+          "image_url": "https://insights.reinventing.ai/articles/openclaw-enterprise-adoption-march-2026-03-16/featured-image.png"
+        },
+        {
+          "category": "日本市場",
+          "title": "IDC：日本のAIインフラ市場、2026年に55億ドル超へ——3年で7倍に膨張",
+          "excerpt": "IDCの最新分析によると、日本のAIインフラ市場は2026年に55億ドル超（前年比18%増）に達する見込み。2022〜2025年で7倍に成長しており、2028年にはAIインフラ支出がAI以外の支出を上回る歴史的転換点を迎えると予測。",
+          "reason": "国内AIインフラ需要の急拡大はNSCoのクラウド・サーバー事業領域への直接の商機。政府調達ルールの変化にも要注目。",
+          "source_name": "IDC Blog",
+          "source_url": "https://www.idc.com/resource-center/blog/7x-growth-in-just-three-years-japans-ai-infrastructure-will-surge-past-5-5-billion-in-2026-idc-reveals/",
+          "published_date": "2026.03.01",
+          "featured": false,
+          "id": "2026-W14-008",
+          "image_url": "https://www.idc.com/wp-content/uploads/2025/12/1.-Connected-Ecosystems-and-the-Need-for-Greater-Partner-Intelligence-uai-885x442-1.png"
+        },
+        {
+          "category": "日本市場",
+          "title": "日本政府、フィジカルAI・量子コンピューティングを61品目の重点投資対象に指定",
+          "excerpt": "高市首相の経済戦略に基づき、日本政府がフィジカルAIシステム・量子コンピューティング・海洋ドローンなど61品目を重点支援対象に選定。経済安保と輸出競争力を軸とした公的資金投入ロードマップが夏までに提示予定。",
+          "reason": "フィジカルAIと組み込みシステムへの政府重点支援は、NSCoのカーエレクトロニクス・IoT事業に直接追い風となる政策シグナル。",
+          "source_name": "The Japan Times",
+          "source_url": "https://www.japantimes.co.jp/business/2026/03/10/japan-investment-targets-ai-quantum-drones/",
+          "published_date": "2026.03.10",
+          "featured": false,
+          "id": "2026-W14-009"
+        },
+        {
+          "category": "規制・ガバナンス",
+          "title": "日本のAI安全機関、スタッフを約200名に拡充——技術標準策定を本格化",
+          "excerpt": "日本AI安全機関（AISI）がスタッフを約200名規模に拡充し、先進AIシステムの技術標準策定を本格化。当初は法的義務は伴わないが、日本市場での「信頼できるAI」の定義を形成し、企業購買判断に影響を与える見通し。",
+          "reason": "日本公共・民間向けAIサービス開発において、J-AISI基準への早期準拠がNSCoの競争優位と政府調達参入条件になり得る。",
+          "source_name": "MailMate",
+          "source_url": "https://mailmate.jp/blog/japan-ai-regulation-news",
+          "published_date": "2026.03.28",
+          "featured": false,
+          "id": "2026-W14-010",
+          "image_url": "https://images.ctfassets.net/rrofptqvevic/2oz5MUDHNwK349MYJzj8ym/9d20f7331554f1d4e0b6f4a699366600/MM_1200_x_600__6_.webp"
+        }
+      ]
+    },
+    {
       "id": "2025-W14",
       "published_at": "2025-04-07T08:00:00+09:00",
       "label": "2025年4月第1週（4/1〜4/6）",
