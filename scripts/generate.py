@@ -22,6 +22,13 @@ from prompts import SYSTEM_PROMPT, NEWS_SEARCH_PROMPT
 
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3-flash-preview")
 
+# GitHub-hosted runners are often blocked by news sites; default off in CI.
+VERIFY_ARTICLE_URLS = os.environ.get("NSCO_VERIFY_ARTICLE_URLS", "").lower() in (
+    "1",
+    "true",
+    "yes",
+)
+
 JST = timezone(timedelta(hours=9))
 BASE_DIR = Path(__file__).resolve().parent.parent
 NEWS_JSON = BASE_DIR / "data" / "news.json"
@@ -232,10 +239,30 @@ def parse_published_date(raw) -> date | None:
     return None
 
 
+def url_path_year_stale(url: str, today: date) -> bool | None:
+    """
+    If URL path encodes an obvious calendar year before ``today.year``, treat as stale.
+
+    Returns True (stale), False (not stale by this rule), or None (unknown / skip rule).
+    """
+    u = url.lower()
+    m = re.search(r"techcrunch\.com/(\d{4})/", u)
+    if m:
+        return int(m.group(1)) < today.year
+    m = re.search(r"ainow\.(?:ai|jp)/(\d{4})/", u)
+    if m:
+        return int(m.group(1)) < today.year
+    m = re.search(r"ledge\.ai/(\d{4})/", u)
+    if m:
+        return int(m.group(1)) < today.year
+    return None
+
+
 def filter_and_validate_articles(articles: list, week_info: dict) -> list:
-    """Drop disallowed hosts, unreachable URLs, and dates outside the rolling JST window."""
+    """Drop disallowed hosts, optional HTTP reachability, stale path years, and bad date window."""
     rolling_start = week_info["rolling_start"]
     rolling_end = week_info["rolling_end"]
+    today = week_info["today"]
 
     kept: list[dict] = []
     for article in articles:
@@ -257,7 +284,14 @@ def filter_and_validate_articles(articles: list, week_info: dict) -> list:
                 file=sys.stderr,
             )
             continue
-        if not url_is_reachable(norm):
+        stale = url_path_year_stale(norm, today)
+        if stale is True:
+            print(
+                f"WARN: skip (URL path year looks stale vs {today.year}): {norm}",
+                file=sys.stderr,
+            )
+            continue
+        if VERIFY_ARTICLE_URLS and not url_is_reachable(norm):
             print(f"WARN: skip (URL not reachable): {norm}", file=sys.stderr)
             continue
         article["source_url"] = norm
@@ -265,8 +299,8 @@ def filter_and_validate_articles(articles: list, week_info: dict) -> list:
 
     if len(kept) < 5:
         print(
-            f"ERROR: only {len(kept)} articles passed URL/date checks (need >= 5). "
-            "Retry the workflow or relax filters.",
+            f"ERROR: only {len(kept)} articles passed checks (need >= 5). "
+            "Retry the workflow, set NSCO_VERIFY_ARTICLE_URLS=0 (default), or relax filters.",
             file=sys.stderr,
         )
         sys.exit(1)
@@ -302,7 +336,9 @@ def fetch_og_image(url):
             if img_url.startswith("//"):
                 img_url = "https:" + img_url
             img_norm = normalize_http_url(img_url)
-            if img_norm != "#" and url_is_reachable(img_norm, timeout=12.0):
+            if img_norm == "#":
+                return None
+            if not VERIFY_ARTICLE_URLS or url_is_reachable(img_norm, timeout=12.0):
                 print(f"  OG image OK for {url}")
                 return img_norm
             print(f"  OG image unreachable, skipping for {url}", file=sys.stderr)
@@ -316,6 +352,10 @@ def main():
     print(f"Generating content for {week_info['week_id']} ({week_info['date_range']})")
     print(
         f"JST rolling window: {week_info['rolling_start_iso']} .. {week_info['rolling_end_iso']}",
+        file=sys.stderr,
+    )
+    print(
+        f"NSCO_VERIFY_ARTICLE_URLS={VERIFY_ARTICLE_URLS} (set 1/true to require HTTP checks)",
         file=sys.stderr,
     )
 
