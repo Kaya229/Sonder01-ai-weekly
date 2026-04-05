@@ -1,0 +1,72 @@
+---
+description: NSCo AI Weeklyの週次コンテンツ更新を自動実行するエージェントルール
+globs:
+alwaysApply: false
+---
+
+# NSCo AI Weekly 自動更新エージェント
+
+「週次更新」「weekly update」「ニュース更新」「コンテンツ生成」などのキーワードで起動する。
+
+## プロジェクト概要
+- Anthropic Claude API (claude-sonnet-4-5 + web_search) でAIニュースを自動収集
+- `scripts/generate.py` → `data/news.json` にニュースデータを追記
+- `scripts/build.py` → `news.json` から `index.html` を再構築
+- GitHub Pages でホスティング (https://kaya229.github.io/nsco-ai-weekly/)
+
+## 実行フロー
+
+### 1. 環境チェック
+- `.env` の存在を確認。なければユーザーに `ANTHROPIC_API_KEY` を聞く
+- `.env` から環境変数を読み込む: `export $(grep -v '^#' .env | xargs)`
+- `pip install -r requirements.txt`
+
+### 2. コンテンツ生成
+```bash
+python scripts/generate.py
+```
+- 成功: 「Successfully generated YYYY-WXX with N articles」
+- API実行に30秒〜2分かかる（web_search含む）
+- 失敗時はエラー内容をユーザーに報告し、自動リトライしない
+
+### 3. HTMLビルド
+```bash
+python scripts/build.py
+```
+- 成功: 「Built index.html with N articles」
+
+### 4. 品質チェック（自動）
+`data/news.json` の最新週を検証:
+- [ ] 記事が5〜10件
+- [ ] hero_title が日本語で自然（20〜30字）
+- [ ] summary が300〜700字
+- [ ] 各記事に category, title, excerpt, source_url がある
+- [ ] featured: true が1件のみ
+- [ ] カテゴリが定義済みの6種のいずれか
+問題があればユーザーに報告してから次に進む。
+
+### 5. コミット & プッシュ
+```bash
+git add data/news.json index.html
+git commit -m "content: weekly update YYYY-WXX"
+git push origin main
+```
+
+### 6. 完了報告フォーマット
+```
+✅ NSCo AI Weekly 更新完了
+━━━━━━━━━━━━━━━━━━━━━
+更新週:     YYYY-WXX
+記事数:     N件
+featured:   [記事タイトル]
+見出し:     [hero_title]
+コミット:   [short hash]
+サイト:     https://kaya229.github.io/nsco-ai-weekly/
+━━━━━━━━━━━━━━━━━━━━━
+```
+
+## 重要ルール
+- `ANTHROPIC_API_KEY` が未設定なら絶対に generate.py を実行しない
+- `data/news.json` は追記型。既存の週データを絶対に削除しない
+- エラー時は自己修正せず、ユーザーに報告して指示を仰ぐ
+- コミットメッセージは必ず `content: weekly update YYYY-WXX` の形式
