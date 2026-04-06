@@ -41,11 +41,31 @@ def obvious_path_year_in_url(url: str) -> int | None:
     return None
 
 
-def filter_and_validate_articles(articles: list, week_info: WeekInfo) -> list:
-    """Allowlist, rolling date window, path-year sanity, optional HTTP GET check."""
+def _url_in_grounding(url: str, grounding_urls: list[str]) -> bool:
+    """Check if a URL (or a close variant) appears in grounding results."""
+    if not grounding_urls:
+        return False
+    norm = normalize_http_url(url)
+    for g in grounding_urls:
+        g_norm = normalize_http_url(g)
+        if g_norm == "#":
+            continue
+        # Exact match or one is a prefix of the other (trailing slash, query params)
+        if norm == g_norm:
+            return True
+        if norm.startswith(g_norm.rstrip("/")) or g_norm.startswith(norm.rstrip("/")):
+            return True
+    return False
+
+
+def filter_and_validate_articles(
+    articles: list, week_info: WeekInfo, grounding_urls: list[str] | None = None
+) -> list:
+    """Allowlist, rolling date window, path-year sanity, grounding match, HTTP reachability."""
     rolling_start = week_info["rolling_start"]
     rolling_end = week_info["rolling_end"]
     today = week_info["today"]
+    grounding_urls = grounding_urls or []
 
     kept: list[dict] = []
     for article in articles:
@@ -81,9 +101,22 @@ def filter_and_validate_articles(articles: list, week_info: WeekInfo) -> list:
                 file=sys.stderr,
             )
             continue
-        if VERIFY_ARTICLE_URLS and not url_is_reachable(norm):
-            print(f"WARN: skip (URL not reachable): {norm}", file=sys.stderr)
-            continue
+
+        # Grounding-backed validation: trust grounding URLs, HTTP-check others
+        is_grounded = _url_in_grounding(norm, grounding_urls)
+        if is_grounded:
+            print(f"  ✓ grounding-verified: {norm}", file=sys.stderr)
+        elif VERIFY_ARTICLE_URLS:
+            if not url_is_reachable(norm):
+                print(f"WARN: skip (URL not reachable & not in grounding): {norm}", file=sys.stderr)
+                continue
+            print(f"  ✓ HTTP-verified: {norm}", file=sys.stderr)
+        else:
+            print(
+                f"  ? unverified (not in grounding, HTTP check disabled): {norm}",
+                file=sys.stderr,
+            )
+
         article["source_url"] = norm
         kept.append(article)
 

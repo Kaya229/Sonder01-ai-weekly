@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from prompts import NEWS_SEARCH_PROMPT, SYSTEM_PROMPT
+from prompts import CURATION_PROMPT, SYSTEM_PROMPT
 from week_calendar import WeekInfo
 
 
-def build_prompt(week_info: WeekInfo) -> str:
-    return NEWS_SEARCH_PROMPT.format(
+def build_curation_prompt(week_info: WeekInfo, feed_articles_text: str) -> str:
+    return CURATION_PROMPT.format(
         date_range=week_info["date_range"],
         current_week=week_info["current_week"],
         month=week_info["month"],
@@ -17,6 +17,7 @@ def build_prompt(week_info: WeekInfo) -> str:
         rolling_end_iso=week_info["rolling_end_iso"],
         rolling_range_jp=week_info["rolling_range_jp"],
         current_year=week_info["current_year"],
+        feed_articles=feed_articles_text,
     )
 
 
@@ -26,6 +27,6 @@ def build_system_instruction(week_info: WeekInfo) -> str:
         f"- 今日は {week_info['today_jst_iso']} です。\n"
         f"- 採用する記事の公開日は原則 {week_info['rolling_start_iso']}〜{week_info['rolling_end_iso']} "
         f"（{week_info['rolling_range_jp']}）に収めてください。\n"
-        f"- いまは {week_info['current_year']} 年です。過去の例示（例: 2025年固定）に置き換えないでください。\n"
+        f"- いまは {week_info['current_year']} 年です。\n"
     )
     return SYSTEM_PROMPT.strip() + anchor

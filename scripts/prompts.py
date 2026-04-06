@@ -1,5 +1,9 @@
 """
 LLM prompts for weekly news generation.
+
+Two-pass architecture:
+  1. fetch_feeds.py gathers real article URLs from RSS feeds
+  2. Gemini curates and summarises from that verified article list
 """
 
 from news_sources import allowed_sources_markdown
@@ -16,17 +20,6 @@ NSCoについて:
 - メンバーにはエンジニアが多く、実用的な技術情報を重視
 - 関心領域: エンタープライズAI導入, 生成AIツール, 日本AI規制, LLMモデル動向, AIエージェント, 組み込みAI, 通信系AI
 
-【最重要】ニュースの出典は次のメディアに限定すること（それ以外のドメインのURLは禁止）:
-""" + allowed_sources_markdown() + """
-
-ルール:
-- 各記事の source_url は、上記いずれかのドメイン上の**実在する記事ページ**のURLのみ（トップページや一覧だけのURLは避ける）
-- ITmedia は NEWS / AI+ など**AI関連の記事**に限定する
-- Zenn は**AI に関するトピック**の記事に限定する
-- TechCrunch は**AI カテゴリ相当**の記事に限定する
-- arXiv / Hugging Face は**AI・ML に直接関係する**論文・ブログ・モデルページに限定する
-- 上記以外からの転載・要約のみの記事は採用しない（必ず上記ドメインの一次リンクを付ける）
-
 キュレーション基準（優先度順）:
 1. 企業のAI導入に直接影響する重大ニュース（新モデルリリース、規制変更）
 2. 日本市場・日本語AIに関するニュース（国内メディアを優先）
@@ -38,42 +31,31 @@ NSCoについて:
 除外基準:
 - 投機的・噂レベルの情報
 - 個人開発者向けの技術的すぎる内容（NSCoメンバーには有用だが、ビジネス観点が薄いもの）
-- 上記ホワイトリスト外のメディア・ドメイン
+- 個人のチュートリアル記事・Zennの個人ブログで汎用的でないもの
 
 出力形式: 指示されたJSON形式のみで回答すること。マークダウンやコードブロックは使わない。
 """
 
-NEWS_SEARCH_PROMPT = """
+CURATION_PROMPT = """
 【実行時点の暦（JST）】
 - 今日の日付: {today_jst_iso}
-- 対象ウィンドウ（直近7日・両端含む）: {rolling_start_iso} 〜 {rolling_end_iso} （{rolling_range_jp}）
+- 対象ウィンドウ（直近7日）: {rolling_start_iso} 〜 {rolling_end_iso} （{rolling_range_jp}）
 - 今週のISO週（月〜日）: {date_range}
-- 現在の西暦年: {current_year} 年（学習データの「例示年」に置き換えないこと）
+- 現在の西暦年: {current_year} 年
 
-【期間の厳守 — 最重要】
-- Google 検索グラウンディングで**必ず上記の直近7日間**に公開・更新された記事を優先して選ぶこと。
-- **{current_year}年より前だけ**を扱う古い記事を「今週のニュース」として混ぜないこと（アーカイブの再掲載のみの記事は除外）。
-- 各記事の published_date は **{rolling_start_iso}〜{rolling_end_iso} の範囲**に収まる日付を入れること（実際の公開日。不明なら検索で確認）。
-- week_label / summary / タイトルは、上記の**実際の今日の年・月**と整合させること（例: 2025年固定のテンプレにしない）。
+以下は、今週のAI関連RSSフィードから収集した**実在する記事**の一覧です。
+この一覧の中から、NSCoのメンバーにとって最も重要な記事を7〜10件選んでください。
 
-今週（{date_range}）の最重要AIニュースを調査してください。
-週ID・時期の目安: {current_week} / {month} {year}
+【重要ルール】
+- source_url には**下記一覧に記載されているURLをそのままコピー**してください。URLを改変・短縮・推測しないこと。
+- 一覧にない記事やURLは絶対に使わないこと。
+- published_date は一覧に記載された公開日をYYYY.MM.DD形式で記載すること。
 
-【出典の制約】記事の source_url は次のドメインのみ使用すること:
-""" + allowed_sources_markdown() + """
+===== 今週の記事一覧（RSSフィードより） =====
+{feed_articles}
+===== 一覧ここまで =====
 
-検索・収集のヒント（site: と **{current_year}** / 「今週」「直近1週間」を組み合わせ、実在URLを開いて確認すること）:
-1. site:ainow.jp OR site:ainow.ai {current_year} AI OR 生成AI
-2. site:itmedia.co.jp {current_year} AI OR 生成AI OR 人工知能
-3. site:ledge.ai {current_year}
-4. site:zenn.dev 生成AI OR LLM （新着・最近の記事を優先）
-5. site:yoshikazunomori.com {current_year}
-6. site:therundown.ai {current_year}
-7. site:arxiv.org {current_year} OR 直近 — プレプリント（AI関連）
-8. site:huggingface.co blog {current_year}
-9. site:techcrunch.com {current_year} artificial intelligence OR AI
-
-収集後、以下のJSON形式で出力してください（余分なテキストなし）:
+上記一覧から7〜10件を選び、以下のJSON形式で出力してください（余分なテキストなし）:
 
 {{
   "week_label": "{current_year}年X月第X週（X/X〜X/X）",
@@ -81,22 +63,24 @@ NEWS_SEARCH_PROMPT = """
   "summary": "今週のAI業界全体の動向サマリー（500字程度の日本語。ビジネスパーソン向けに、なぜ重要かを含めて解説。NSCo視点でのインサイトを最後に1〜2文加える）",
   "articles": [
     {{
-      "category": "モデルリリース|規制・ガバナンス|日本市場|ツール・製品|研究・技術|企業・投資",
-      "title": "記事タイトル（日本語、25〜40字）",
+      "category": "以下6種のみ→ モデルリリース / 規制・ガバナンス / 日本市場 / ツール・製品 / 研究・技術 / 企業・投資（これ以外は不可）",
+      "title": "記事タイトル（日本語、25〜40字。一覧の原題を元に簡潔に。英語記事は日本語に翻訳）",
       "excerpt": "一言コメント（60〜80字。何が起きたか＋なぜ重要かを簡潔に）",
       "reason": "NSCo視点でのおすすめ理由（30〜50字）",
-      "source_name": "メディア名（上記ホワイトリストに対応する正式名）",
-      "source_url": "上記ドメインの実在する記事URLのみ（ブラウザで開いて本文が表示されるもの）",
-      "published_date": "YYYY.MM.DD",
+      "source_name": "メディア名（一覧に記載のsource_nameをそのまま使う）",
+      "source_url": "★一覧のURLをそのままコピー★",
+      "published_date": "YYYY.MM.DD（一覧の公開日をそのまま使う）",
       "featured": false
     }}
   ]
 }}
 
 注意:
-- articlesは7件以上10件以下（検証で数件落ちても5件前後を確保するため多めに出す）
+- articlesは7件以上10件以下
 - 最も重要な記事1件にのみ "featured": true を設定（残りはfalse）
-- source_urlはホワイトリスト内ドメインの実在URLのみ（推測・ダミー禁止）。**404や一覧ページに飛ばないこと。**
+- categoryは必ず「モデルリリース」「規制・ガバナンス」「日本市場」「ツール・製品」「研究・技術」「企業・投資」の6種類のみ使用すること。これ以外のカテゴリ名は絶対に使わないこと
+- カテゴリの多様性を意識する（同じカテゴリばかりに偏らない）
+- 国内ニュースと海外ニュースのバランスをとる
 - すべての出力は日本語
 - JSONのみ出力すること
 """
