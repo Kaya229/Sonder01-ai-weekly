@@ -34,8 +34,8 @@
         <span class="week-tag">2026年4月第3週（4/13〜4/19）</span>
         <span class="update-badge">毎週月曜更新</span>
       </div>
-      <h1 class="hero-title">自律型エージェントの社会実装とMetaの反撃が鮮明に</h1>
-      <p class="hero-summary">今週は、Metaがゼロから再設計した新モデル「Muse Spark」を発表し、先行するOpenAIやAnthropicへの追撃を強めたことが大きなトピックです。一方で、マネーフォワードの経理自動化やCursor 3の登場に見られるよう、AIが単なるチャットから「自律的にタスクを遂行するエージェント」へと進化し、実務に深く浸透し始めています。国内では「DX銘柄2026」が発表され、AI投資の成果が企業の格付けに直結するフェーズに入りました。しかし、Gartnerが予測するようにセキュリティリスクも増大しており、利便性と安全性の両立が喫緊の課題となっています。NSCoとしては、エージェントの品質検証技術やセキュアなインフラ構築など、実装フェーズでの技術的信頼性を確保することが、今後の顧客提案において極めて重要になるでしょう。</p>
+      <h1 class="hero-title">AIは「操作」するエージェントへ、国産LLMとインフラ連携も加速</h1>
+      <p class="hero-summary">今週は、AIが単なる回答生成を超え、具体的なタスクを実行する「エージェント化」への大きな転換点となりました。Anthropicはコーディング能力を大幅に向上させた「Claude Opus 4.7」を、OpenAIはPCの直接操作を可能にする「Codex」の刷新を発表し、開発現場や事務作業の自動化が新たなフェーズに入っています。国内ではソフトバンクが国産LLM「Sarashina」の商用提供を開始し、データの主権を重視する「ソブリンAI」の動きが具体化しました。また、NVIDIAと日立による「動くデータセンター」構想は、NSCoが強みを持つ組み込み・通信インフラ領域とAIの融合を象徴するニュースです。AIがクラウドからエッジ、そして物理インフラへと浸透する中で、我々エンジニアには、これらの高度なエージェント機能を既存システムへ統合するアーキテクトとしての視点がこれまで以上に求められています。</p>
     </div>
   </section>
 
@@ -72,46 +72,22 @@
       <div class="articles-grid" id="articles-grid">
    <a class="article-card featured"
       data-category="モデルリリース"
-      href="https://www.itmedia.co.jp/news/articles/2604/09/news122.html"
+      href="https://www.itmedia.co.jp/news/articles/2604/17/news072.html"
       target="_blank"
       rel="noopener noreferrer">
      <div class="card-image-wrap" data-cat="モデルリリース">
-       <img class="card-image" src="https://image.itmedia.co.jp/news/articles/2604/09/cover_news122.jpg" alt="Metaの新AIモデル「Muse Spark」発表、ゼロから再設計" loading="lazy">
+       <img class="card-image" src="https://image.itmedia.co.jp/news/articles/2604/17/cover_news072.png" alt="Claude Opus 4.7公開、コーディングと指示遵守が大幅向上" loading="lazy">
        <div class="card-image-overlay"></div>
        <span class="card-image-category">モデルリリース</span>
      </div>
      <div class="card-body">
        <div class="card-meta">
          <span class="card-category">モデルリリース</span>
-         <span class="card-date">2026.04.09</span>
+         <span class="card-date">2026.04.17</span>
        </div>
-       <h3 class="card-title">Metaの新AIモデル「Muse Spark」発表、ゼロから再設計</h3>
-       <p class="card-excerpt">Metaが既存モデルを刷新した「Muse Spark」をリリース。App Storeで上位に食い込むなど、先行他社への遅れを挽回する強力な一手となっています。</p>
-       <p class="card-reason">大手テックの基盤モデル刷新は、開発プラットフォーム選定に影響するため。</p>
-       <div class="card-footer">
-         <span class="card-source">ITmedia NEWS</span>
-         <span class="card-link">記事を読む →</span>
-       </div>
-     </div>
-   </a>
-   <a class="article-card"
-      data-category="日本市場"
-      href="https://www.itmedia.co.jp/business/articles/2604/11/news018.html"
-      target="_blank"
-      rel="noopener noreferrer">
-     <div class="card-image-wrap" data-cat="日本市場">
-       <img class="card-image" src="https://image.itmedia.co.jp/business/articles/2604/11/cover_news018.jpg" alt="経産省「DX銘柄2026」選定、AI投資の成果が焦点に" loading="lazy">
-       <div class="card-image-overlay"></div>
-       <span class="card-image-category">日本市場</span>
-     </div>
-     <div class="card-body">
-       <div class="card-meta">
-         <span class="card-category">日本市場</span>
-         <span class="card-date">2026.04.11</span>
-       </div>
-       <h3 class="card-title">経産省「DX銘柄2026」選定、AI投資の成果が焦点に</h3>
-       <p class="card-excerpt">経済産業省が30社をDX銘柄に認定。SMBCの500億円規模の投資など、AIを中核に据えたビジネス変革の具体例と成果が厳しく評価される時代に突入しました。</p>
-       <p class="card-reason">国内企業のAI導入意欲と投資トレンドを把握する上で必須の情報です。</p>
+       <h3 class="card-title">Claude Opus 4.7公開、コーディングと指示遵守が大幅向上</h3>
+       <p class="card-excerpt">Anthropicが最上位モデルを更新。複雑なプログラミングや長文の指示に対する精度が改善され、開発支援ツールとしての実用性がさらに高まりました。</p>
+       <p class="card-reason">開発現場での主力モデルの進化であり、エンジニアの生産性に直結するため。</p>
        <div class="card-footer">
          <span class="card-source">ITmedia AI+</span>
          <span class="card-link">記事を読む →</span>
@@ -120,22 +96,70 @@
    </a>
    <a class="article-card"
       data-category="ツール・製品"
-      href="https://www.itmedia.co.jp/news/articles/2604/08/news070.html"
+      href="https://www.itmedia.co.jp/aiplus/articles/2604/17/news071.html"
       target="_blank"
       rel="noopener noreferrer">
      <div class="card-image-wrap" data-cat="ツール・製品">
-       <img class="card-image" src="https://image.itmedia.co.jp/news/articles/2604/08/cover_news070.jpg" alt="AIエディタ「Cursor 3」登場、エージェント機能を強化" loading="lazy">
+       <img class="card-image" src="https://image.itmedia.co.jp/aiplus/articles/2604/17/cover_news071.jpg" alt="OpenAI、Codex刷新でPCの直接操作に対応しエージェント化" loading="lazy">
        <div class="card-image-overlay"></div>
        <span class="card-image-category">ツール・製品</span>
      </div>
      <div class="card-body">
        <div class="card-meta">
          <span class="card-category">ツール・製品</span>
-         <span class="card-date">2026.04.08</span>
+         <span class="card-date">2026.04.17</span>
        </div>
-       <h3 class="card-title">AIエディタ「Cursor 3」登場、エージェント機能を強化</h3>
-       <p class="card-excerpt">人気のAIコーディングツールが大幅刷新。AIエージェントを中心に据えた設計となり、開発者の意図を汲み取った自律的なコード生成・修正能力が向上しました。</p>
-       <p class="card-reason">エンジニアの生産性に直結するツールであり、開発現場への導入検討に値します。</p>
+       <h3 class="card-title">OpenAI、Codex刷新でPCの直接操作に対応しエージェント化</h3>
+       <p class="card-excerpt">AIがPC画面を認識し、人間のようにアプリケーションを操作する汎用作業エージェント機能を搭載。業務自動化の範囲を劇的に広げる可能性があります。</p>
+       <p class="card-reason">AIが「考える」から「実行する」へ進化する象徴的な技術更新であるため。</p>
+       <div class="card-footer">
+         <span class="card-source">ITmedia AI+</span>
+         <span class="card-link">記事を読む →</span>
+       </div>
+     </div>
+   </a>
+   <a class="article-card"
+      data-category="日本市場"
+      href="https://www.itmedia.co.jp/aiplus/articles/2604/17/news093.html"
+      target="_blank"
+      rel="noopener noreferrer">
+     <div class="card-image-wrap" data-cat="日本市場">
+       <img class="card-image" src="https://image.itmedia.co.jp/aiplus/articles/2604/17/cover_news093.jpg" alt="ソフトバンク、国産LLM「Sarashina」の業務支援を6月開始" loading="lazy">
+       <div class="card-image-overlay"></div>
+       <span class="card-image-category">日本市場</span>
+     </div>
+     <div class="card-body">
+       <div class="card-meta">
+         <span class="card-category">日本市場</span>
+         <span class="card-date">2026.04.17</span>
+       </div>
+       <h3 class="card-title">ソフトバンク、国産LLM「Sarashina」の業務支援を6月開始</h3>
+       <p class="card-excerpt">自社データセンターで構築された国産LLMが商用化。高い日本語能力とデータのソブリン性（主権）を両立し、エンタープライズ需要に応えます。</p>
+       <p class="card-reason">国内のAI導入において、セキュリティと日本語精度を重視する顧客への提案に有効。</p>
+       <div class="card-footer">
+         <span class="card-source">ITmedia AI+</span>
+         <span class="card-link">記事を読む →</span>
+       </div>
+     </div>
+   </a>
+   <a class="article-card"
+      data-category="研究・技術"
+      href="https://www.itmedia.co.jp/news/articles/2604/15/news069.html"
+      target="_blank"
+      rel="noopener noreferrer">
+     <div class="card-image-wrap" data-cat="研究・技術">
+       <img class="card-image" src="https://image.itmedia.co.jp/news/articles/2604/15/cover_news069.jpg" alt="列車が「動くデータセンター」に、NVIDIAと日立のインフラAI" loading="lazy">
+       <div class="card-image-overlay"></div>
+       <span class="card-image-category">研究・技術</span>
+     </div>
+     <div class="card-body">
+       <div class="card-meta">
+         <span class="card-category">研究・技術</span>
+         <span class="card-date">2026.04.15</span>
+       </div>
+       <h3 class="card-title">列車が「動くデータセンター」に、NVIDIAと日立のインフラAI</h3>
+       <p class="card-excerpt">鉄道車両にAIコンピューティング基盤を搭載し、リアルタイムでの設備診断や安全運行を実現する構想。フィジカルAIの社会実装が進みます。</p>
+       <p class="card-reason">NSCoの核である組み込み・通信・クラウドの3領域が交差する重要事例。</p>
        <div class="card-footer">
          <span class="card-source">ITmedia NEWS</span>
          <span class="card-link">記事を読む →</span>
@@ -144,70 +168,22 @@
    </a>
    <a class="article-card"
       data-category="規制・ガバナンス"
-      href="https://www.itmedia.co.jp/aiplus/articles/2604/10/news117.html"
+      href="https://www.itmedia.co.jp/news/articles/2604/17/news100.html"
       target="_blank"
       rel="noopener noreferrer">
      <div class="card-image-wrap" data-cat="規制・ガバナンス">
-       <img class="card-image" src="https://image.itmedia.co.jp/aiplus/articles/2604/10/cover_news117.jpg" alt="28年までにAIアプリの1/4で事故、Gartnerが予測" loading="lazy">
+       <img class="card-image" src="https://image.itmedia.co.jp/news/articles/2604/17/cover_news100.jpg" alt="公取委、スマホOS事業者の他社AI排除を警戒し実態調査" loading="lazy">
        <div class="card-image-overlay"></div>
        <span class="card-image-category">規制・ガバナンス</span>
      </div>
      <div class="card-body">
        <div class="card-meta">
          <span class="card-category">規制・ガバナンス</span>
-         <span class="card-date">2026.04.10</span>
+         <span class="card-date">2026.04.17</span>
        </div>
-       <h3 class="card-title">28年までにAIアプリの1/4で事故、Gartnerが予測</h3>
-       <p class="card-excerpt">MCP（Model Context Protocol）の普及に伴いリスクが拡大。生成AIアプリのセキュリティ事故が急増するとの予測が出ており、対策が急務です。</p>
-       <p class="card-reason">エンタープライズAI導入におけるセキュリティ設計の重要性を裏付ける内容です。</p>
-       <div class="card-footer">
-         <span class="card-source">ITmedia AI+</span>
-         <span class="card-link">記事を読む →</span>
-       </div>
-     </div>
-   </a>
-   <a class="article-card"
-      data-category="ツール・製品"
-      href="https://www.itmedia.co.jp/news/articles/2604/08/news051.html"
-      target="_blank"
-      rel="noopener noreferrer">
-     <div class="card-image-wrap" data-cat="ツール・製品">
-       <img class="card-image" src="https://image.itmedia.co.jp/news/articles/2604/08/cover_news051.jpg" alt="マネフォ、あいまい指示で動く「AIエージェント」提供" loading="lazy">
-       <div class="card-image-overlay"></div>
-       <span class="card-image-category">ツール・製品</span>
-     </div>
-     <div class="card-body">
-       <div class="card-meta">
-         <span class="card-category">ツール・製品</span>
-         <span class="card-date">2026.04.08</span>
-       </div>
-       <h3 class="card-title">マネフォ、あいまい指示で動く「AIエージェント」提供</h3>
-       <p class="card-excerpt">マネーフォワードが経理業務を自律処理する機能を発表。ユーザーの抽象的な指示を解釈し、複雑な業務プロセスをAIが代行する実用的な事例が登場しました。</p>
-       <p class="card-reason">B2B SaaSにおけるAIエージェント実装の先行事例として参考になります。</p>
-       <div class="card-footer">
-         <span class="card-source">ITmedia NEWS</span>
-         <span class="card-link">記事を読む →</span>
-       </div>
-     </div>
-   </a>
-   <a class="article-card"
-      data-category="研究・技術"
-      href="https://atmarkit.itmedia.co.jp/ait/articles/2604/10/news060.html"
-      target="_blank"
-      rel="noopener noreferrer">
-     <div class="card-image-wrap" data-cat="研究・技術">
-       <img class="card-image" src="https://image.itmedia.co.jp/ait/articles/2604/10/cover_news060.jpg" alt="AIエージェントの品質低下を防ぐテスト・検証機能強化" loading="lazy">
-       <div class="card-image-overlay"></div>
-       <span class="card-image-category">研究・技術</span>
-     </div>
-     <div class="card-body">
-       <div class="card-meta">
-         <span class="card-category">研究・技術</span>
-         <span class="card-date">2026.04.10</span>
-       </div>
-       <h3 class="card-title">AIエージェントの品質低下を防ぐテスト・検証機能強化</h3>
-       <p class="card-excerpt">AIエージェントが持つ「スキル」の精度を維持するための検証ツールが登場。自律型AIの信頼性を担保するための技術的アプローチが具体化しています。</p>
-       <p class="card-reason">AIシステムの品質保証（QA）は、受託開発において不可欠な技術領域です。</p>
+       <h3 class="card-title">公取委、スマホOS事業者の他社AI排除を警戒し実態調査</h3>
+       <p class="card-excerpt">AppleやGoogleなどのプラットフォーマーが、自社AIを優先し競合他社を排除する動きに懸念を表明。AI市場の公平な競争環境の維持が焦点です。</p>
+       <p class="card-reason">AIアプリ開発や配信プラットフォームの選定に影響する規制動向であるため。</p>
        <div class="card-footer">
          <span class="card-source">ITmedia AI+</span>
          <span class="card-link">記事を読む →</span>
@@ -216,22 +192,46 @@
    </a>
    <a class="article-card"
       data-category="企業・投資"
-      href="https://www.itmedia.co.jp/news/articles/2604/10/news114.html"
+      href="https://techcrunch.com/2026/04/17/sources-cursor-in-talks-to-raise-2b-at-50b-valuation-as-enterprise-growth-surges/"
       target="_blank"
       rel="noopener noreferrer">
      <div class="card-image-wrap" data-cat="企業・投資">
-       <img class="card-image" src="https://image.itmedia.co.jp/news/articles/2604/10/cover_news114.jpg" alt="IntelとGoogle、次世代AIインフラで提携を強化" loading="lazy">
+       <img class="card-image" src="https://techcrunch.com/wp-content/uploads/2025/12/Anysphere-Cursor-Michael-Truell-.png?resize=1200,745" alt="AIエディタ「Cursor」、評価額500億ドル超で資金調達交渉か" loading="lazy">
        <div class="card-image-overlay"></div>
        <span class="card-image-category">企業・投資</span>
      </div>
      <div class="card-body">
        <div class="card-meta">
          <span class="card-category">企業・投資</span>
-         <span class="card-date">2026.04.10</span>
+         <span class="card-date">2026.04.17</span>
        </div>
-       <h3 class="card-title">IntelとGoogle、次世代AIインフラで提携を強化</h3>
-       <p class="card-excerpt">ハードウェアとクラウドの巨頭が提携。AI処理の最適化に向けた次世代インフラの構築を加速させ、計算リソースの効率化とコスト低減を目指します。</p>
-       <p class="card-reason">クラウド・サーバー領域を核とするNSCoにとって、基盤側の動向は重要です。</p>
+       <h3 class="card-title">AIエディタ「Cursor」、評価額500億ドル超で資金調達交渉か</h3>
+       <p class="card-excerpt">開発者の支持を集めるCursorが、企業向け需要の急増を背景に巨額調達を検討中。AIネイティブな開発環境が業界標準になりつつあります。</p>
+       <p class="card-reason">エンジニアの標準ツールが変化する兆しであり、組織的な導入検討の参考になる。</p>
+       <div class="card-footer">
+         <span class="card-source">TechCrunch</span>
+         <span class="card-link">記事を読む →</span>
+       </div>
+     </div>
+   </a>
+   <a class="article-card"
+      data-category="モデルリリース"
+      href="https://www.itmedia.co.jp/news/articles/2604/17/news070.html"
+      target="_blank"
+      rel="noopener noreferrer">
+     <div class="card-image-wrap" data-cat="モデルリリース">
+       <img class="card-image" src="https://image.itmedia.co.jp/news/articles/2604/17/cover_news070.jpg" alt="OpenAI、生命科学特化のAIモデル「GPT-Rosalind」発表" loading="lazy">
+       <div class="card-image-overlay"></div>
+       <span class="card-image-category">モデルリリース</span>
+     </div>
+     <div class="card-body">
+       <div class="card-meta">
+         <span class="card-category">モデルリリース</span>
+         <span class="card-date">2026.04.17</span>
+       </div>
+       <h3 class="card-title">OpenAI、生命科学特化のAIモデル「GPT-Rosalind」発表</h3>
+       <p class="card-excerpt">創薬や生物学研究に特化した専門モデル。汎用LLMでは難しかった高度な科学的推論とデータ解析により、研究開発の効率化を目指します。</p>
+       <p class="card-reason">特定業界に特化したバーティカルAIの進化を示す重要なステップであるため。</p>
        <div class="card-footer">
          <span class="card-source">ITmedia NEWS</span>
          <span class="card-link">記事を読む →</span>
@@ -239,25 +239,25 @@
      </div>
    </a>
    <a class="article-card"
-      data-category="日本市場"
-      href="https://www.itmedia.co.jp/news/articles/2604/07/news124.html"
+      data-category="ツール・製品"
+      href="https://www.itmedia.co.jp/aiplus/articles/2604/17/news118.html"
       target="_blank"
       rel="noopener noreferrer">
-     <div class="card-image-wrap" data-cat="日本市場">
-       <img class="card-image" src="https://image.itmedia.co.jp/news/articles/2604/07/cover_news124.jpg" alt="TOPPAN、くずし字解析技術を中世ギリシャ語に応用" loading="lazy">
+     <div class="card-image-wrap" data-cat="ツール・製品">
+       <img class="card-image" src="https://image.itmedia.co.jp/aiplus/articles/2604/17/cover_news118.jpg" alt="Salesforce、AIエージェント向け「Headless 360」発表" loading="lazy">
        <div class="card-image-overlay"></div>
-       <span class="card-image-category">日本市場</span>
+       <span class="card-image-category">ツール・製品</span>
      </div>
      <div class="card-body">
        <div class="card-meta">
-         <span class="card-category">日本市場</span>
-         <span class="card-date">2026.04.07</span>
+         <span class="card-category">ツール・製品</span>
+         <span class="card-date">2026.04.17</span>
        </div>
-       <h3 class="card-title">TOPPAN、くずし字解析技術を中世ギリシャ語に応用</h3>
-       <p class="card-excerpt">日本語の古文書解読で培ったAI-OCR技術を海外の歴史的文書に転用。日本発の特定領域AI技術がグローバルな課題解決に貢献する好例です。</p>
-       <p class="card-reason">国内企業の独自技術が世界で応用される、技術転用の成功事例です。</p>
+       <h3 class="card-title">Salesforce、AIエージェント向け「Headless 360」発表</h3>
+       <p class="card-excerpt">人間がログインせずとも、AIエージェントがAPI経由で直接データを操作・活用できる基盤。AI主導の業務プロセス構築を支援します。</p>
+       <p class="card-reason">エンタープライズAI導入において、エージェント連携の基盤技術として注目すべき。</p>
        <div class="card-footer">
-         <span class="card-source">ITmedia NEWS</span>
+         <span class="card-source">ITmedia AI+</span>
          <span class="card-link">記事を読む →</span>
        </div>
      </div>
