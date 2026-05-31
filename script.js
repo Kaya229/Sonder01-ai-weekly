@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (lightOption) lightOption.classList.add('active');
       if (darkOption) darkOption.classList.remove('active');
     }
-    try { localStorage.setItem('nsco-theme', theme); } catch (e) {}
+    try { localStorage.setItem('s01-theme', theme); } catch (e) {}
   }
 
   if (lightOption) {
@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   var saved = null;
-  try { saved = localStorage.getItem('nsco-theme'); } catch (e) {}
+  try { saved = localStorage.getItem('s01-theme'); } catch (e) {}
   if (saved === 'dark') {
     setTheme('dark');
   } else {

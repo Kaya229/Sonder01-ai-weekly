@@ -1,5 +1,5 @@
 """
-NSCo AI Weekly — Quality review script.
+Sønder01 AI Weekly — Quality review script.
 Validates the latest week in data/news.json and outputs a structured report.
 Exit code 0 = pass, 1 = fail (blocking issues found).
 """
@@ -138,7 +138,7 @@ def format_discord_embed(result):
     embed = {
         "embeds": [
             {
-                "title": f"📰 NSCo AI Weekly — {result['week_id']}",
+                "title": f"📰 Sønder01 AI Weekly — {result['week_id']}",
                 "description": "\n".join(description_parts),
                 "color": color,
                 "footer": {"text": "GitHub Actions — Weekly Update"},

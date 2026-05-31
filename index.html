@@ -3,23 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NSCo AI Weekly — NSCo向けAI業界週次ダイジェスト">
-  <title>NSCo AI Weekly</title>
-  <script>try{if(localStorage.getItem('nsco-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+  <meta name="description" content="Sønder01 AI Weekly — 忙しさから解放され、創造力を取り戻すためのAIニュースメディア">
+  <title>Sønder01 AI Weekly</title>
+  <script>try{if(localStorage.getItem('s01-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header class="site-header" id="site-header">
     <div class="container">
-      <a href="./" class="logo">NSCo <span class="logo-accent">AI Weekly</span></a>
+      <a href="./" class="logo">
+        <span class="logo-eyebrow">Sønder01</span>
+        <span class="logo-wordmark">SØNDER</span>
+      </a>
       <nav class="nav">
         <a href="#digest">今週号</a>
         <a href="#archive">アーカイブ</a>
-        <a href="https://www.nationalsoftware.co.jp" target="_blank" rel="noopener noreferrer">NSCo.jp</a>
+        <a href="https://sonder01.com" target="_blank" rel="noopener noreferrer">Corporate</a>
         <div class="theme-toggle">
           <button class="theme-toggle-option active" id="theme-light" aria-label="ライトモード" type="button">Light</button>
           <button class="theme-toggle-option" id="theme-dark" aria-label="ダークモード" type="button">Dark</button>
@@ -32,10 +34,11 @@
     <div class="container">
       <div class="hero-meta">
         <span class="week-tag">2026年4月第3週（4/13〜4/19）</span>
-        <span class="update-badge">毎週月曜更新</span>
+        <span class="update-badge">Weekly Update</span>
       </div>
+      <h2 class="hero-label">今週のタイトルと要約</h2>
       <h1 class="hero-title">AIは「操作」するエージェントへ、国産LLMとインフラ連携も加速</h1>
-      <p class="hero-summary">今週は、AIが単なる回答生成を超え、具体的なタスクを実行する「エージェント化」への大きな転換点となりました。Anthropicはコーディング能力を大幅に向上させた「Claude Opus 4.7」を、OpenAIはPCの直接操作を可能にする「Codex」の刷新を発表し、開発現場や事務作業の自動化が新たなフェーズに入っています。国内ではソフトバンクが国産LLM「Sarashina」の商用提供を開始し、データの主権を重視する「ソブリンAI」の動きが具体化しました。また、NVIDIAと日立による「動くデータセンター」構想は、NSCoが強みを持つ組み込み・通信インフラ領域とAIの融合を象徴するニュースです。AIがクラウドからエッジ、そして物理インフラへと浸透する中で、我々エンジニアには、これらの高度なエージェント機能を既存システムへ統合するアーキテクトとしての視点がこれまで以上に求められています。</p>
+      <p class="hero-summary">今週は、AIが単なる回答生成を超え、具体的なタスクを実行する「エージェント化」への大きな転換点となりました。Anthropicはコーディング能力を大幅に向上させた「Claude Opus 4.7」を、OpenAIはPCの直接操作を可能にする「Codex」の刷新を発表し、開発現場や事務作業の自動化が新たなフェーズに入っています。国内ではソフトバンクが国産LLM「Sarashina」の商用提供を開始し、データの主権を重視する「ソブリンAI」の動きが具体化しました。また、NVIDIAと日立による「動くデータセンター」構想は、Sønder01が強みを持つ組み込み・通信インフラ領域とAIの融合を象徴するニュースです。AIがクラウドからエッジ、そして物理インフラへと浸透する中で、我々エンジニアには、これらの高度なエージェント機能を既存システムへ統合するアーキテクトとしての視点がこれまで以上に求められています。</p>
     </div>
   </section>
 
@@ -87,7 +90,7 @@
        </div>
        <h3 class="card-title">Claude Opus 4.7公開、コーディングと指示遵守が大幅向上</h3>
        <p class="card-excerpt">Anthropicが最上位モデルを更新。複雑なプログラミングや長文の指示に対する精度が改善され、開発支援ツールとしての実用性がさらに高まりました。</p>
-       <p class="card-reason">開発現場での主力モデルの進化であり、エンジニアの生産性に直結するため。</p>
+       <div class="card-reason"><span class="reason-label">Sønder01 Insight</span>開発現場での主力モデルの進化であり、エンジニアの生産性に直結するため。</div>
        <div class="card-footer">
          <span class="card-source">ITmedia AI+</span>
          <span class="card-link">記事を読む →</span>
@@ -111,7 +114,7 @@
        </div>
        <h3 class="card-title">OpenAI、Codex刷新でPCの直接操作に対応しエージェント化</h3>
        <p class="card-excerpt">AIがPC画面を認識し、人間のようにアプリケーションを操作する汎用作業エージェント機能を搭載。業務自動化の範囲を劇的に広げる可能性があります。</p>
-       <p class="card-reason">AIが「考える」から「実行する」へ進化する象徴的な技術更新であるため。</p>
+       <div class="card-reason"><span class="reason-label">Sønder01 Insight</span>AIが「考える」から「実行する」へ進化する象徴的な技術更新であるため。</div>
        <div class="card-footer">
          <span class="card-source">ITmedia AI+</span>
          <span class="card-link">記事を読む →</span>
@@ -135,7 +138,7 @@
        </div>
        <h3 class="card-title">ソフトバンク、国産LLM「Sarashina」の業務支援を6月開始</h3>
        <p class="card-excerpt">自社データセンターで構築された国産LLMが商用化。高い日本語能力とデータのソブリン性（主権）を両立し、エンタープライズ需要に応えます。</p>
-       <p class="card-reason">国内のAI導入において、セキュリティと日本語精度を重視する顧客への提案に有効。</p>
+       <div class="card-reason"><span class="reason-label">Sønder01 Insight</span>国内のAI導入において、セキュリティと日本語精度を重視する顧客への提案に有効。</div>
        <div class="card-footer">
          <span class="card-source">ITmedia AI+</span>
          <span class="card-link">記事を読む →</span>
@@ -159,7 +162,7 @@
        </div>
        <h3 class="card-title">列車が「動くデータセンター」に、NVIDIAと日立のインフラAI</h3>
        <p class="card-excerpt">鉄道車両にAIコンピューティング基盤を搭載し、リアルタイムでの設備診断や安全運行を実現する構想。フィジカルAIの社会実装が進みます。</p>
-       <p class="card-reason">NSCoの核である組み込み・通信・クラウドの3領域が交差する重要事例。</p>
+       <div class="card-reason"><span class="reason-label">Sønder01 Insight</span>Sønder01の核である組み込み・通信・クラウドの3領域が交差する重要事例。</div>
        <div class="card-footer">
          <span class="card-source">ITmedia NEWS</span>
          <span class="card-link">記事を読む →</span>
@@ -183,7 +186,7 @@
        </div>
        <h3 class="card-title">公取委、スマホOS事業者の他社AI排除を警戒し実態調査</h3>
        <p class="card-excerpt">AppleやGoogleなどのプラットフォーマーが、自社AIを優先し競合他社を排除する動きに懸念を表明。AI市場の公平な競争環境の維持が焦点です。</p>
-       <p class="card-reason">AIアプリ開発や配信プラットフォームの選定に影響する規制動向であるため。</p>
+       <div class="card-reason"><span class="reason-label">Sønder01 Insight</span>AIアプリ開発や配信プラットフォームの選定に影響する規制動向であるため。</div>
        <div class="card-footer">
          <span class="card-source">ITmedia AI+</span>
          <span class="card-link">記事を読む →</span>
@@ -207,7 +210,7 @@
        </div>
        <h3 class="card-title">AIエディタ「Cursor」、評価額500億ドル超で資金調達交渉か</h3>
        <p class="card-excerpt">開発者の支持を集めるCursorが、企業向け需要の急増を背景に巨額調達を検討中。AIネイティブな開発環境が業界標準になりつつあります。</p>
-       <p class="card-reason">エンジニアの標準ツールが変化する兆しであり、組織的な導入検討の参考になる。</p>
+       <div class="card-reason"><span class="reason-label">Sønder01 Insight</span>エンジニアの標準ツールが変化する兆しであり、組織的な導入検討の参考になる。</div>
        <div class="card-footer">
          <span class="card-source">TechCrunch</span>
          <span class="card-link">記事を読む →</span>
@@ -231,7 +234,7 @@
        </div>
        <h3 class="card-title">OpenAI、生命科学特化のAIモデル「GPT-Rosalind」発表</h3>
        <p class="card-excerpt">創薬や生物学研究に特化した専門モデル。汎用LLMでは難しかった高度な科学的推論とデータ解析により、研究開発の効率化を目指します。</p>
-       <p class="card-reason">特定業界に特化したバーティカルAIの進化を示す重要なステップであるため。</p>
+       <div class="card-reason"><span class="reason-label">Sønder01 Insight</span>特定業界に特化したバーティカルAIの進化を示す重要なステップであるため。</div>
        <div class="card-footer">
          <span class="card-source">ITmedia NEWS</span>
          <span class="card-link">記事を読む →</span>
@@ -255,7 +258,7 @@
        </div>
        <h3 class="card-title">Salesforce、AIエージェント向け「Headless 360」発表</h3>
        <p class="card-excerpt">人間がログインせずとも、AIエージェントがAPI経由で直接データを操作・活用できる基盤。AI主導の業務プロセス構築を支援します。</p>
-       <p class="card-reason">エンタープライズAI導入において、エージェント連携の基盤技術として注目すべき。</p>
+       <div class="card-reason"><span class="reason-label">Sønder01 Insight</span>エンタープライズAI導入において、エージェント連携の基盤技術として注目すべき。</div>
        <div class="card-footer">
          <span class="card-source">ITmedia AI+</span>
          <span class="card-link">記事を読む →</span>
@@ -463,11 +466,14 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-left">
-        <span class="footer-logo">NSCo AI Weekly</span>
-        <span class="footer-copy">&copy; 2025 NSCo. 毎週月曜日更新。</span>
+        <div class="logo" style="margin-bottom: 8px;">
+          <span class="logo-eyebrow">Sønder01</span>
+          <span class="logo-wordmark" style="font-size: 16px;">SØNDER</span>
+        </div>
+        <span class="footer-copy">&copy; 2026 Sønder01. すべての人に、創造的な日々を。</span>
       </div>
       <div class="footer-right">
-        <span class="powered-badge">Powered by Gemini API</span>
+        <span class="powered-badge">Refined by Sønder01 AI</span>
       </div>
     </div>
   </footer>

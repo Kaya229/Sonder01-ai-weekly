@@ -71,7 +71,7 @@ def generate_articles_html(articles):
 
         reason_html = ""
         if reason:
-            reason_html = f'\n       <p class="card-reason">{reason}</p>'
+            reason_html = f'\n       <div class="card-reason"><span class="reason-label">Sønder01 Insight</span>{reason}</div>'
 
         if image_url:
             safe_img = safe_img_src_attr(image_url)

@@ -1,72 +1,50 @@
-# NSCo AI Weekly 週次更新プロンプト
+# Sønder01 AI Weekly 週次更新プロンプト
 
-以下をCursorエージェントにコピペして実行してください。
+以下をAntigravity（またはCursor）エージェントに提供して実行してください。
 
 ---
 
 ## プロンプト本文
 
 ```
-NSCo AI Weeklyの週次更新を実行してください。以下の手順を順番に行ってください。
+Sønder01 AI Weekly の週次更新を実行してください。以下の手順を順番に行ってください。
 
 ## プロジェクト情報
-- リポジトリ: /Users/tyler_mac/NSCo-AI情報/nsco-ai-weekly
-- GitHub: https://github.com/Kaya229/nsco-ai-weekly
-- 技術: Python + Google Gemini API (gemini-3-flash-preview + Google 検索) → 静的HTML生成 → GitHub Pages
+- ブランド: Sønder01（ソンダーオーワン）
+- ミッション: テクノロジーで、人間らしさを取り戻す。
+- 技術: Python + Google Gemini API (Google 検索グラウンディング) → 静的HTML生成
 
 ## 実行手順
 
 ### Step 1: 環境準備
-1. `nsco-ai-weekly` ディレクトリに移動
-2. `.env` ファイルが存在するか確認。なければ `.env.example` をコピーして作成し、GEMINI_API_KEY の設定を私に確認する
-3. `pip install -r requirements.txt` で依存関係をインストール
-4. `.env` から GEMINI_API_KEY を読み込んで環境変数にセットする
+1. ディレクトリ内の `.env` ファイルを確認（GEMINI_API_KEY が必要）。
+2. `pip install -r requirements.txt` で最新の依存関係をインストール。
 
 ### Step 2: コンテンツ生成
-1. `python scripts/generate.py` を実行
-2. Gemini API が Google 検索グラウンディングで最新AIニュースを収集し、`data/news.json` に今週分を追記する
-3. 実行結果を確認 — 「Successfully generated YYYY-WXX with N articles」が表示されれば成功
-4. エラーが出た場合:
-   - GEMINI_API_KEY 未設定 → `.env` を確認して再実行
-   - APIエラー → エラー内容を報告して私に確認を求める
+1. `python scripts/generate.py` を実行。
+2. Gemini が Sønder01 ブランドボイスに基づき、今週のAIニュースを分析・要約します。
+3. 結果が `data/news.json` に正しく追記されたか確認。
 
 ### Step 3: HTMLビルド
-1. `python scripts/build.py` を実行
-2. `data/news.json` の内容から `index.html` を再構築する
-3. 「Built index.html with N articles」が表示されれば成功
+1. `python scripts/build.py` を実行。
+2. `templates/index.html.template` を元に、新しい `index.html` が構築されます。
 
-### Step 4: 品質確認
-生成されたコンテンツの品質を確認する:
-1. `data/news.json` を読んで、最新週のデータを確認:
-   - 記事が5〜10件あるか
-   - `hero_title` が日本語で自然か
-   - `summary` が500字程度でビジネスパーソン向けに書かれているか
-   - 各記事の `source_url` が実在しそうなURLか
-   - `featured: true` の記事が1件だけか
-   - カテゴリが「モデルリリース|規制・ガバナンス|日本市場|ツール・製品|研究・技術|企業・投資」のいずれかか
-2. 問題があれば報告する
+### Step 4: 品質確認 (Sønder01 Brand Check)
+生成された内容がブランドガイドラインに沿っているか確認してください：
+1. `Sønder01` の表記が正確か（ø、スペースなし）。
+2. コピーが煽り（「最先端！」「革新的！」等）を排した、誠実で深みのある表現になっているか。
+3. `summary` が「状況への共感 → 事実の直接的な提示 → 人間への余白（インサイト）」の構成になっているか。
 
 ### Step 5: Git コミット & プッシュ
-1. `git diff --stat` で変更ファイルを確認（`data/news.json` と `index.html` が変更されているはず）
-2. 以下のコミットメッセージでコミット:
+1. 以下の形式でコミットしてください：
    ```
    content: weekly update YYYY-WXX
    ```
-   （YYYY-WXXは実際の週ID、例: 2026-W15）
-3. `git push origin main` でプッシュ
+2. リポジトリにプッシュ。
 
-### Step 6: 完了報告
-以下のフォーマットで結果を報告:
-- 更新週: YYYY-WXX
-- 記事数: N件
-- featured記事: [タイトル]
-- hero_title: [見出し]
-- コミット: [ハッシュ]
-- GitHub Pages: https://kaya229.github.io/nsco-ai-weekly/
-
-## 注意事項
-- GEMINI_API_KEY が未設定の場合は必ず私に確認すること（勝手にスキップしない）
-- generate.pyの実行には30秒〜2分かかることがある（検索グラウンディング含む）
-- news.jsonは追記型 — 既存の週データを消さないこと
-- エラーが起きたら自己判断で修正せず、まず報告すること
+## 完了報告
+以下の項目を報告してください：
+- 更新週 (YYYY-WXX)
+- 選定記事数
+- 今週のインサイトの要約
 ```
